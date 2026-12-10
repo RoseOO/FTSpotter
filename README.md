@@ -159,10 +159,9 @@ patches your local copy.
 
 #### Firmware prerequisites
 
-Update **all** modules of the radio to a matching stock release **before**
+Update **all** modules of the radio to the exact versions below **before**
 flashing the patched DISPLAY image. Only the DISPLAY module is modified by
-FTSpotter; the rest must already be on the versions below (or a newer stock
-release from Yaesu).
+FTSpotter; the rest must already be on these versions.
 
 | Radio | Module | Stock version |
 |---|---|---|
@@ -181,9 +180,10 @@ release from Yaesu).
 | FTDX101D | SDR | V02-08 |
 | FTDX101D | AFDSP | V01-00 |
 
-These are the versions the project has been tested against. The patchers check
-the DISPLAY version and will refuse an unsupported image. Do not mix a patched
-DISPLAY image from one release with a different MAIN/IFDSP/SDR version.
+These are the **only supported versions**. The patchers check the DISPLAY
+version and will refuse anything else. Do not install the patched image on a
+radio whose other modules differ from this table; newer Yaesu releases are not
+supported.
 
 ### 3. Build
 
