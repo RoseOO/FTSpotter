@@ -22,13 +22,13 @@ on-screen spot list and tuning controls.*
 
 ## Online tools
 
-Browser-based helpers (nothing is uploaded):
+Browser-based helpers:
 
-- **DISPLAY firmware patcher** — choose FT-710, FTdx10 or FTDX101D, load your
+- **DISPLAY firmware patcher** - choose FT-710, FTdx10 or FTDX101D, load your
   own stock `.SFL`, download the patched image.
-- **ESP32 web flasher** — install the merged ESP32-S3 image over Web Serial.
+- **ESP32 web flasher** - install the merged ESP32-S3 image over Web Serial.
 
-<https://roseoo.github.io/FTSpotter/>
+**[Open the web patcher / ESP32 flasher →](https://roseoo.github.io/FTSpotter/)**
 
 Chrome or Edge on desktop is required for Web Serial.
 
