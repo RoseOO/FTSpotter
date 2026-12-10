@@ -87,6 +87,17 @@
       sel.appendChild(o);
     }
 
+    function showFirmware() {
+      const p = selected();
+      const el = $("firmware");
+      if (!p || !p.modules) { el.textContent = ""; return; }
+      el.textContent = "Required stock firmware: " +
+        p.modules.map((m) => m[0] + " " + m[1]).join("  ·  ") +
+        ". Only these versions are supported.";
+    }
+    sel.addEventListener("change", showFirmware);
+    showFirmware();
+
     $("patch").addEventListener("click", async () => {
       const p = selected();
       const file = $("file").files[0];
