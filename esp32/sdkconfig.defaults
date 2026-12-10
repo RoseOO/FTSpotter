@@ -1,0 +1,24 @@
+CONFIG_TINYUSB_DEBUG_LEVEL=1
+CONFIG_TINYUSB_HID_COUNT=1
+CONFIG_ESP_WIFI_ENABLED=y
+CONFIG_LWIP_IPV4=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="8MB"
+# Direct DXHeat polling needs the TLS cert bundle and a larger application
+# partition than the 1 MB default.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y
+CONFIG_ESP_HTTP_CLIENT_ENABLE_HTTPS=y
+# Each cluster is a TCP socket; the web UI needs a few too.  The ESP-IDF
+# default of 10 caused "httpd accept (23)" (ENFILE) and random cluster
+# connect failures once several clusters were enabled.
+CONFIG_LWIP_MAX_SOCKETS=20
+CONFIG_LWIP_MAX_ACTIVE_TCP=24
+CONFIG_LWIP_MAX_LISTENING_TCP=24
+# Web OTA: keep the previous image if a fresh upload crashes before it can
+# call esp_ota_mark_app_valid_cancel_rollback().
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y

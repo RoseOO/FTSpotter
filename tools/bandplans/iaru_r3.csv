@@ -1,0 +1,49 @@
+region,band,start_khz,end_khz,max_bw_hz,mode,description
+3,160m,1800,1830,200,CW,Morse operation
+3,160m,1830,1840,500,CW|NARROWBAND,Narrowband operation
+3,160m,1840,2000,2700,ALL,General operation
+3,80m,3500,3510,200,CW,Intercontinental DX
+3,80m,3510,3535,200,CW,Morse operation
+3,80m,3535,3600,2700,CW|PHONE|DATA,Mixed operation
+3,80m,3600,3775,2700,CW|PHONE|DATA,Mixed operation
+3,80m,3775,3800,2700,CW|PHONE,DX operation
+3,80m,3800,3900,2700,CW|PHONE|DATA,Mixed operation
+3,60m,5351.5,5354,500,CW|NARROWBAND,Narrowband data
+3,60m,5354,5366,2700,ALL,USB voice recommended
+3,60m,5366,5366.5,20,NARROWBAND,Weak signal operation
+3,40m,7000,7030,200,CW,Morse operation
+3,40m,7030,7040,2700,CW|NARROWBAND|PHONE,Mixed operation
+3,40m,7040,7060,2700,ALL,Mixed operation
+3,40m,7060,7100,2700,ALL,General and DX operation
+3,40m,7100,7200,2700,ALL,General operation
+3,30m,10110,10130,200,CW,Morse operation
+3,30m,10130,10150,500,CW|NARROWBAND,Narrowband data
+3,20m,14000,14070,200,CW,Morse operation
+3,20m,14070,14110,500,CW|NARROWBAND,Narrowband operation
+3,20m,14100,14112,2700,CW|NARROWBAND|PHONE,Mixed operation
+3,20m,14112,14250,2700,CW|PHONE,Mixed operation
+3,20m,14250,14350,2700,CW|PHONE,Mixed operation
+3,17m,18068,18095,200,CW,Morse operation
+3,17m,18095,18110,2700,CW|NARROWBAND,Narrowband data
+3,17m,18110,18120,2700,CW|NARROWBAND|PHONE,Mixed operation
+3,17m,18120,18168,2700,CW|PHONE,Mixed operation
+3,15m,21000,21070,200,CW,Morse operation
+3,15m,21070,21110,500,CW|NARROWBAND,Narrowband operation
+3,15m,21110,21125,2700,CW|NARROWBAND,Narrowband data
+3,15m,21125,21150,2700,CW|NARROWBAND|SATELLITE,Data and satellite uplinks
+3,15m,21150,21450,2700,CW|PHONE|SATELLITE,Voice and satellite uplinks
+3,12m,24890,24915,200,CW,Morse operation
+3,12m,24915,24930,500,CW|NARROWBAND,Narrowband operation
+3,12m,24930,24940,2700,CW|NARROWBAND|PHONE,Mixed and DX operation
+3,12m,24940,24990,2700,CW|PHONE,Mixed operation
+3,10m,28000,28070,200,CW,Morse operation
+3,10m,28070,28150,500,CW|NARROWBAND,Narrowband operation
+3,10m,28150,28190,500,CW|NARROWBAND,Narrowband DX
+3,10m,28190,28201,200,BEACON,Beacon operation
+3,10m,28201,28225,200,BEACON,Continuous beacons
+3,10m,28225,29100,2700,ALL,General operation
+3,10m,29100,29300,6000,ALL,Wideband operation
+3,10m,29300,29510,6000,SATELLITE,Satellite uplink and downlink
+3,10m,29510,29590,6000,ALL,FM repeater inputs
+3,10m,29520,29620,6000,ALL,FM simplex
+3,10m,29620,29700,6000,ALL,FM repeater outputs

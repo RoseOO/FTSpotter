@@ -1,0 +1,21 @@
+# Build output
+build/
+.pio/
+
+# ESP-IDF generated / downloaded components
+esp32/managed_components/
+esp32/sdkconfig.esp32-*
+*.log
+.vscode/
+
+# Never commit vendor firmware or release artifacts; publish these via GitHub
+# Releases only.
+firmware/
+*.SFL
+*.bin
+*.elf
+*.map
+
+# Python cache
+__pycache__/
+*.pyc

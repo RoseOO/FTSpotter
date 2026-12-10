@@ -1,0 +1,204 @@
+# FTSpotter
+
+> **NO SUPPORT IS PROVIDED FOR THESE MODIFICATIONS.**
+>
+> **This also means do not email me about how to install it, I won't respond. Eventually I will make an easy route to patch and run it**
+>
+> ** For bugs please raise an issue or a PR **
+>
+> **Do not run them on a radio you could not afford to brick.**
+>
+> **If you do not understand how to recover the radio — for example with JTAG — do not continue.**
+
+FTSpotter is a community DX-cluster spot overlay for Yaesu transceivers. It
+displays spots from a DX cluster on the radio's own scope, adds a tappable
+spot list, click-to-tune, a band-plan strip, and optional waterfall tweaks.
+An ESP32 acts as the USB HID link between the radio and the cluster.
+
+## Hardware
+
+The reference build uses an **ESP32-S3-DevKitC-1**. It has two USB ports:
+
+- **USB** (native USB, the port labelled `USB`) — connect this one to the
+  **USB port on the radio**. This is the HID link that carries spots, view
+  state and tuning commands.
+- **UART/COM** (the other port, via the USB-to-serial bridge) — use this one
+  for flashing and serial logs.
+
+Do not swap them: the radio only enumerates the ESP32 when it is plugged into
+the native `USB` port. If the ESP32 joins Wi-Fi but the radio shows no spots
+and `/api/status` shows no view replies, it is almost certainly in the
+UART/COM port — move it to `USB`.
+
+Here is a nice case I have printed as well for the ESP32 to save you searching
+https://www.crealitycloud.com/model-detail/esp32-s3-devkitc-1-dual-usb-c-snap-fit-case-no-pins
+
+
+### Wi-Fi
+
+The ESP32 is 2.4 GHz only. On first boot it starts a setup access point:
+
+- SSID: `YAESU-SPOTS`
+- Password: `yaesuspots`
+- Web UI: <http://192.168.4.1/>
+
+Open the web UI, go to **Wi-Fi**, scan for your network, enter the password and
+save. The ESP32 stores up to eight networks and reconnects automatically on
+boot. Once it has joined your network, the same UI is reachable at the address
+shown on the status page (use your router's DHCP list if you do not know it).
+The access point stays available as a fallback.
+
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for how the DISPLAY hooks work on
+each radio and how the SD-card plugins are loaded and allocated in RAM.
+
+## Supported radios
+
+- **FT-710** — DISPLAY plugin (SD-card plugin loader)
+- **FTdx10** — DISPLAY plugin (SD-card plugin loader)
+
+The FTdx10 implementation is newer and has had less field time.
+
+**FTdx101D is unfinished do not flash it to a real radio**
+
+## Releases
+
+Prebuilt **plugin build artifacts only** are published on GitHub Releases.
+No Yaesu firmware is included or redistributed in this repository or in the
+releases. You must obtain the original firmware from Yaesu yourself; the
+build tools here patch it locally.
+
+## Repository layout
+
+- `esp32/` — ESP32-S3 firmware (ESP-IDF, PlatformIO), web UI, cluster client.
+- `radio/ft710/` — FT-710 DISPLAY plugin sources and loader.
+- `radio/ftdx10/` — FTdx10 DISPLAY plugin sources and loader.
+- `radio/common/` — shared overlay core, protocol, band plans.
+- `tools/` — band-plan generator and display-firmware patch/repack tools.
+
+## Building
+
+### 1. Toolchain
+
+Run the installer once on Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\install_toolchain.ps1
+```
+
+It locates or installs the Arm GNU Toolchain (`arm-none-eabi`) and PlatformIO
+Core. Python 3 must already be installed. The build scripts also accept:
+
+- `FTS_ARM_TOOLCHAIN` — folder containing `arm-none-eabi-gcc.exe`
+- `FTS_PYTHON` — path to `python.exe`
+
+### 2. Stock firmware
+
+No Yaesu firmware is included in this repository. Download the matching
+original DISPLAY firmware from Yaesu yourself and point the build at it:
+
+| Radio | File | Environment variable |
+|---|---|---|
+| FTdx10 | `FTDX10_DISPLAY_V0106.SFL` | `FTDX10_STOCK` |
+| FT-710 | `FT-710_DISPLAY_V0108.SFL` | `FT710_STOCK` |
+| FTDX101D | `FTDX101_DISPLAY_V0151.SFL` | `FTDX101D_STOCK` |
+
+Alternatively put the `.SFL` in `firmware\` at the repository root. The build
+patches your local copy.
+
+### 3. Build
+
+```powershell
+powershell -File radio\ftdx10\build_sd.ps1
+powershell -File radio\ft710\build_sd.ps1
+cd esp32; platformio run
+```
+
+The DISPLAY plugins are position-fixed and must be built and installed
+together with the matching patched DISPLAY firmware. Do not mix plugins from
+one build with firmware from another.
+
+See the source-level comments and build scripts. There is no support for
+custom builds or for recovering radios damaged by mismatched files.
+
+## Patching the DISPLAY firmware
+
+The plugin is not a stock Yaesu feature. Each build patches a loader into a
+free hole in the original DISPLAY image; the loader then reads the plugin from
+the SD card. The build scripts do this automatically, but this is what they
+run:
+
+| Radio | Patcher | Stock firmware |
+|---|---|---|
+| FT-710 | `tools\patch_display_ft710.py` | `FT-710_DISPLAY_V0108.SFL` |
+| FTdx10 | `tools\patch_display_ftdx10.py` | `FTDX10_DISPLAY_V0106.SFL` |
+| FTDX101D | `tools\patch_display_ftdx101d.py` | `FTDX101_DISPLAY_V0151.SFL` |
+
+The patch:
+
+1. decodes the stock `.SFL`;
+2. writes ARM trampolines and the loader into a free hole;
+3. hooks the draw, HID (and where applicable touch/encoder) calls;
+4. recalculates the SFL tag line and salted CRC.
+
+The plugin binary is never embedded in the SFL. It is loaded from
+`PLUGINS\PLUGIN0.BIN` on the SD card.
+
+Automatic build (recommended):
+
+```powershell
+powershell -File radio\ftdx10\build_sd.ps1
+powershell -File radio\ft710\build_sd.ps1
+```
+
+Outputs land in `build\<radio>\`: `loader*.bin`, `PLUGIN*.BIN`, the patched
+`*_sd.SFL`, and a ready-to-copy `sdroot\`.
+
+Manual patch, if needed:
+
+```bash
+python tools/patch_display_ft710.py \
+    /path/to/FT-710_DISPLAY_V0108.SFL \
+    build/ft710/FT-710_DISPLAY_V0108_sd.SFL \
+    --plugin build/ft710/loader.bin
+```
+
+```bash
+python tools/patch_display_ftdx10.py \
+    /path/to/FTDX10_DISPLAY_V0106.SFL \
+    build/ftdx10/FTDX10_DISPLAY_V0106_sd.SFL \
+    --loader build/ftdx10/loader_ftdx10.bin \
+    --touch-entry 0x... --enc-entry 0x...
+```
+
+The FTdx10 touch/encoder entries are Thumb addresses exported by the loader;
+the build script computes them with `nm`. FTDX101D takes `--loader` only.
+
+Install the results on the SD card:
+
+```text
+I:\FTDX10\FTDX10_DISPLAY_V0106.SFL
+I:\FTDX10\PLUGINS\PLUGIN0.BIN
+I:\FT-710\FT-710_DISPLAY_V0108.SFL
+I:\FT-710\PLUGINS\PLUGIN0.BIN
+```
+
+Only flash the **DISPLAY** image with the radio's normal update procedure.
+Never patch MAIN, IFDSP or SDR firmware. Keep the original `.SFL` and a
+known-good card: removing the card stops the loader, and flashing the original
+DISPLAY firmware removes the patch.
+
+## Recovery
+
+- FT-710 / FTdx10: removing the SD card prevents the plugin loader from
+  loading anything; the radio can boot stock display firmware.
+- To remove the loader entirely, flash the original, unmodified Yaesu
+  DISPLAY firmware from your own copy.
+- If the radio does not boot or the display is dead, recovery may require
+  JTAG or service-level access. If that is outside your ability, do not
+  install these modifications.
+
+## Legal / no warranty
+
+Unofficial, not approved by Yaesu. Use entirely at your own risk, with no
+warranty and no manufacturer support. Yaesu firmware and other vendor
+material remain the property of their owners and are not distributed here.

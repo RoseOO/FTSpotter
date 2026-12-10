@@ -1,0 +1,77 @@
+region,band,start_khz,end_khz,max_bw_hz,mode,description
+1,160m,1810,1838,200,CW,Morse operation
+1,160m,1838,1840,500,NARROWBAND,Narrowband operation
+1,160m,1840,1843,2700,ALL,Digital data preferred
+1,160m,1843,2000,2700,ALL,General operation
+1,80m,3500,3510,200,CW,Intercontinental DX priority
+1,80m,3510,3560,200,CW,Contest preferred
+1,80m,3560,3570,200,CW,General and QRP operation
+1,80m,3570,3580,200,NARROWBAND,Digital data
+1,80m,3580,3590,500,NARROWBAND,Digital data
+1,80m,3590,3600,500,NARROWBAND,Automatic data stations
+1,80m,3600,3620,2700,ALL,Automatic data stations
+1,80m,3600,3650,2700,ALL,SSB contest preferred
+1,80m,3650,3700,2700,ALL,General operation
+1,80m,3700,3775,2700,ALL,SSB contest preferred
+1,80m,3775,3800,2700,ALL,SSB contest and DX priority
+1,60m,5351.5,5354,200,CW|NARROWBAND,Narrowband operation
+1,60m,5354,5366,2700,ALL,USB voice recommended
+1,60m,5366,5366.5,20,NARROWBAND,Weak signal operation
+1,40m,7000,7040,200,CW,Morse operation
+1,40m,7040,7047,500,NARROWBAND,Digital data
+1,40m,7047,7050,500,NARROWBAND,Automatic data stations
+1,40m,7050,7053,2700,ALL,Automatic data stations
+1,40m,7053,7060,2700,ALL,Digital data preferred
+1,40m,7060,7100,2700,ALL,SSB contest preferred
+1,40m,7100,7130,2700,ALL,General operation
+1,40m,7130,7175,2700,ALL,SSB contest preferred
+1,40m,7175,7200,2700,ALL,SSB contest and DX priority
+1,30m,10100,10130,200,CW,Morse operation
+1,30m,10130,10150,500,NARROWBAND,Digital data
+1,20m,14000,14060,200,CW,Contest preferred
+1,20m,14060,14070,200,CW,General and QRP operation
+1,20m,14070,14089,500,NARROWBAND,Digital data
+1,20m,14089,14099,500,NARROWBAND,Automatic data stations
+1,20m,14099,14101,,BEACON,International beacon exclusive
+1,20m,14101,14112,2700,ALL,Automatic data stations
+1,20m,14112,14125,2700,ALL,General operation
+1,20m,14125,14300,2700,ALL,SSB contest preferred
+1,20m,14300,14350,2700,ALL,General operation
+1,17m,18068,18095,200,CW,Morse operation
+1,17m,18095,18105,500,NARROWBAND,Digital data
+1,17m,18105,18109,500,NARROWBAND,Automatic data stations
+1,17m,18109,18111,,BEACON,International beacon exclusive
+1,17m,18111,18120,2700,ALL,Automatic data stations
+1,17m,18120,18168,2700,ALL,General operation
+1,15m,21000,21070,200,CW,Morse operation
+1,15m,21070,21090,500,NARROWBAND,Digital data
+1,15m,21090,21110,500,NARROWBAND,Automatic data stations
+1,15m,21110,21120,2700,ALL_EXCEPT_SSB,Automatic data stations
+1,15m,21120,21149,500,NARROWBAND,Narrowband operation
+1,15m,21149,21151,,BEACON,International beacon exclusive
+1,15m,21151,21450,2700,ALL,General operation
+1,12m,24890,24915,200,CW,Morse operation
+1,12m,24915,24925,500,NARROWBAND,Digital data
+1,12m,24925,24929,500,NARROWBAND,Automatic data stations
+1,12m,24929,24931,,BEACON,International beacon exclusive
+1,12m,24931,24940,2700,ALL,Automatic data stations
+1,12m,24940,24990,2700,ALL,General operation
+1,10m,28000,28070,200,CW,Morse operation
+1,10m,28070,28120,500,NARROWBAND,Digital data
+1,10m,28120,28150,500,NARROWBAND,Automatic data stations
+1,10m,28150,28190,500,NARROWBAND,Narrowband operation
+1,10m,28190,28199,,BEACON,Regional time shared beacons
+1,10m,28199,28201,,BEACON,Global time shared beacons
+1,10m,28201,28225,,BEACON,Continuous beacons exclusive
+1,10m,28225,28300,2700,ALL,Beacon operation
+1,10m,28300,28320,2700,ALL,Automatic data stations
+1,10m,28320,29000,2700,ALL,General operation
+1,10m,29000,29100,unrestricted,ALL,General wideband operation
+1,10m,29100,29200,unrestricted,ALL,FM simplex 10 kHz channels
+1,10m,29200,29300,unrestricted,ALL,Automatic data stations
+1,10m,29300,29510,unrestricted,SATELLITE,Satellite links
+1,10m,29510,29520,,GUARD,Guard band
+1,10m,29520,29590,6000,ALL,FM repeater inputs
+1,10m,29600,29600,6000,ALL,FM calling channel
+1,10m,29610,29610,6000,ALL,FM simplex repeater
+1,10m,29620,29700,6000,ALL,FM repeater outputs

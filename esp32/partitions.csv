@@ -1,0 +1,11 @@
+# FT-710 DX-spot bridge: two 2 MB OTA app slots + ~3.9 MB storage.
+# Keep NVS at the stock single-app offset/size (0x9000, 0x6000) so the
+# existing Wi-Fi and cluster credentials survive a partition-table update.
+# otadata selects the active slot; a serial flash writes ota_0.
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xf000,   0x1000,
+otadata,  data, ota,     0x10000,  0x2000,
+ota_0,    app,  ota_0,   0x20000,  0x200000,
+ota_1,    app,  ota_1,   0x220000, 0x200000,
+storage,  data, spiffs,  0x420000, 0x3E0000,

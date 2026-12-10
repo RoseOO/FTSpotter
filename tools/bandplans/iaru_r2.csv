@@ -1,0 +1,87 @@
+region,band,start_khz,end_khz,max_bw_hz,mode,description
+2,160m,1800,1810,500,DATA,Digital data
+2,160m,1810,1830,200,CW,General and QRP operation
+2,160m,1830,1839,200,CW,Intercontinental DX priority
+2,160m,1839,1840,200,CW|DATA,DX and automatic data stations
+2,160m,1840,1843,2700,CW|SSB|DATA,SSB DX priority and data limited to 200 Hz
+2,160m,1843,1850,2700,CW|SSB,SSB DX priority
+2,160m,1850,2000,2700,ALL,General operation and AM up to 6000 Hz
+2,80m,3500,3510,200,CW,Intercontinental DX priority
+2,80m,3510,3560,200,CW,Contest preferred
+2,80m,3560,3570,200,CW,General and QRP operation
+2,80m,3570,3580,200,CW|DATA,Narrowband data
+2,80m,3580,3590,500,CW|DATA,Narrowband data
+2,80m,3590,3600,500,CW|DATA,Automatic data stations
+2,80m,3600,3625,2700,ALL,Automatic data stations and AM up to 6000 Hz
+2,80m,3600,3650,2700,ALL,SSB contest preferred
+2,80m,3650,3700,2700,ALL,General and QRP operation
+2,80m,3700,3775,2700,ALL,SSB contest preferred
+2,80m,3775,3800,2700,ALL,Intercontinental DX priority
+2,80m,3800,3875,2700,ALL,General operation
+2,80m,3875,3900,2700,ALL,AM up to 6000 Hz
+2,80m,3900,4000,2700,ALL,General operation
+2,60m,5351.5,5354,500,CW|DATA,Narrowband operation
+2,60m,5354,5366,2700,ALL,General operation and USB voice
+2,60m,5366,5366.5,20,CW|DATA,Automatic data stations
+2,40m,7000,7025,200,CW,Intercontinental DX priority
+2,40m,7025,7040,200,CW,General and QRP operation
+2,40m,7040,7047,500,CW|DATA,Narrowband data
+2,40m,7047,7050,500,CW|DATA,Automatic data stations
+2,40m,7050,7053,2700,ALL,Automatic data stations
+2,40m,7053,7060,2700,ALL,General operation
+2,40m,7060,7100,2700,ALL,SSB contest preferred
+2,40m,7100,7130,2700,ALL,General operation and AM up to 6000 Hz
+2,40m,7130,7200,2700,ALL,SSB contest and AM up to 6000 Hz
+2,40m,7200,7300,2700,ALL,General operation and AM up to 6000 Hz
+2,30m,10100,10130,200,CW,Morse operation
+2,30m,10130,10140,500,CW|DATA,Automatic data stations
+2,30m,10140,10150,2700,CW|DATA,Digital data
+2,20m,14000,14025,200,CW,Intercontinental DX priority
+2,20m,14025,14060,200,CW,Contest preferred
+2,20m,14060,14070,200,CW,General and QRP operation
+2,20m,14070,14089,500,CW|DATA,Narrowband data
+2,20m,14089,14099,500,CW|DATA,Automatic data stations
+2,20m,14099,14101,200,CW|BEACON,International beacon exclusive
+2,20m,14101,14112,2700,ALL,Automatic data stations
+2,20m,14112,14190,2700,ALL,SSB contest preferred
+2,20m,14190,14200,2700,ALL,SSB contest and DX priority
+2,20m,14200,14285,2700,ALL,SSB contest preferred
+2,20m,14285,14300,2700,ALL,AM up to 6000 Hz
+2,20m,14300,14350,2700,ALL,General operation
+2,17m,18068,18095,200,CW,Morse operation
+2,17m,18095,18105,500,CW|DATA,Narrowband data
+2,17m,18105,18109,500,CW|DATA,Automatic data stations
+2,17m,18109,18111,200,CW|BEACON,International beacon exclusive
+2,17m,18111,18120,2700,ALL,Automatic data stations
+2,17m,18120,18168,2700,ALL,General operation
+2,15m,21000,21070,200,CW,Morse operation
+2,15m,21070,21090,500,CW|DATA,Narrowband data
+2,15m,21090,21110,500,CW|DATA,Automatic data stations
+2,15m,21110,21120,2700,CW|DATA,Automatic data stations
+2,15m,21120,21149,500,ALL,Narrowband operation
+2,15m,21149,21151,200,CW|BEACON,International beacon exclusive
+2,15m,21151,21380,2700,ALL,General operation
+2,15m,21380,21450,2700,ALL,General operation and AM up to 6000 Hz
+2,15m,21125,21450,,SATELLITE,Shared satellite uplink allocation
+2,12m,24890,24915,200,CW,Morse operation
+2,12m,24915,24925,500,CW|DATA,Narrowband data
+2,12m,24925,24929,500,CW|DATA,Automatic data stations
+2,12m,24929,24931,200,CW|BEACON,International beacon exclusive
+2,12m,24931,24940,2700,ALL,Automatic data stations
+2,12m,24940,24990,2700,ALL,General operation
+2,10m,28000,28070,200,CW,Morse operation
+2,10m,28070,28120,500,CW|DATA,Narrowband data
+2,10m,28120,28150,500,CW|DATA,Automatic data stations
+2,10m,28150,28190,500,CW|DATA,Narrowband data
+2,10m,28190,28225,200,CW|BEACON,Beacon operation
+2,10m,28199,28201,200,CW|BEACON,International beacon exclusive
+2,10m,28225,28300,2700,ALL,Beacon operation
+2,10m,28300,28320,2700,ALL,Automatic data stations
+2,10m,28320,29000,2700,ALL,General operation
+2,10m,29000,29200,6000,ALL,AM preferred
+2,10m,29200,29300,6000,ALL,Automatic data stations
+2,10m,29300,29510,6000,ALL,Satellite operation
+2,10m,29510,29520,,GUARD,No transmission
+2,10m,29520,29590,6000,FM|DV,Repeater inputs exclusive
+2,10m,29590,29620,6000,FM|DV,Simplex and calling
+2,10m,29620,29700,6000,FM|DV,Repeater outputs
