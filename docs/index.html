@@ -50,7 +50,33 @@ supported stock firmware versions are listed there.</p>
   <a id="download" hidden download>Download patched SFL</a>
 </div>
 
-<h2>2. Flash the ESP32-S3</h2>
+<h2>2. Flash the radio</h2>
+<div class="box">
+  <p class="small">Put the patched <code>.SFL</code> from step 1 on the SD card
+  and use the radio's normal firmware update procedure (the same menu you use
+  for a Yaesu update). Keep the original stock file as a backup. Only the
+  DISPLAY module is updated; never flash MAIN, IFDSP, SDR or AFCPU with these
+  files.</p>
+</div>
+
+<h2>3. Download the plugins</h2>
+<div class="box">
+  <p class="small">Copy the matching plugins to the radio's SD card, in the
+  <code>PLUGINS</code> folder. The plugin must match the patched firmware from
+  step 1. If they are missing the radio simply boots stock.</p>
+  <ul>
+    <li><a href="https://github.com/RoseOO/FTSpotter/releases/download/v0.1.0/FTSpotter-FT-710-v0.1.0.zip">
+      FT-710 plugins</a> &rarr; <code>I:\FT-710\PLUGINS\</code>
+      (<code>PLUGIN0.BIN</code>, optional <code>PLUGIN1.BIN</code>)</li>
+    <li><a href="https://github.com/RoseOO/FTSpotter/releases/download/v0.1.0/FTSpotter-FTdx10-v0.1.0.zip">
+      FTdx10 plugins</a> &rarr; <code>I:\FTDX10\PLUGINS\</code>
+      (<code>PLUGIN0.BIN</code> and <code>PLUGIN1.BIN</code>)</li>
+  </ul>
+  <p class="small">FTDX101D build artifacts are not published while that port is
+  simulator-only. All builds: <a href="https://github.com/RoseOO/FTSpotter/releases">Releases</a>.</p>
+</div>
+
+<h2>ESP32 web flasher</h2>
 <div class="box">
   <p class="small">ESP32-S3-DevKitC-1, connected to this computer with a USB
   data cable. Flash through the <strong>COM/UART</strong> port (the
@@ -64,23 +90,6 @@ supported stock firmware versions are listed there.</p>
     <span slot="not-allowed">Web Serial is not allowed on this page. Open it over HTTPS (GitHub Pages).</span>
     <button slot="activate" type="button">Install FTSpotter ESP32 firmware</button>
   </esp-web-install-button>
-</div>
-
-<h2>3. Download the plugins</h2>
-<div class="box">
-  <p class="small">Copy the matching plugins to the radio's SD card, in the
-  <code>PLUGINS</code> folder. The plugin must match the patched firmware from
-  step 1. If they are missing the radio simply boots stock.</p>
-  <ul>
-    <li><a href="https://github.com/RoseOO/FTSpotter/releases/download/v0.1.0/FTSpotter-FT-710-v0.1.0.zip">
-      FT-710 plugins</a> → <code>I:\FT-710\PLUGINS\</code>
-      (<code>PLUGIN0.BIN</code>, optional <code>PLUGIN1.BIN</code>)</li>
-    <li><a href="https://github.com/RoseOO/FTSpotter/releases/download/v0.1.0/FTSpotter-FTdx10-v0.1.0.zip">
-      FTdx10 plugins</a> → <code>I:\FTDX10\PLUGINS\</code>
-      (<code>PLUGIN0.BIN</code> and <code>PLUGIN1.BIN</code>)</li>
-  </ul>
-  <p class="small">FTDX101D build artifacts are not published while that port is
-  simulator-only. All builds: <a href="https://github.com/RoseOO/FTSpotter/releases">Releases</a>.</p>
 </div>
 
 <script src="patches.js"></script>
