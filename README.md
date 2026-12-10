@@ -280,6 +280,29 @@ DISPLAY firmware removes the patch.
   JTAG or service-level access. If that is outside your ability, do not
   install these modifications.
 
+## Acknowledgements
+
+FTSpotter builds on reverse-engineering, simulator and tooling work published
+by others:
+
+- **Reid-n0rc** — [`FT-710_Firmware`](https://github.com/Reid-n0rc/FT-710_Firmware)
+  and [`FT-710_Custom_Firmware`](https://github.com/Reid-n0rc/FT-710_Custom_Firmware):
+  SFL codec, DISPLAY analysis and Ghidra names.
+- **PatchworkHam** — [`FTDX10_Firmware_asm`](https://github.com/PatchworkHam/FTDX10_Firmware_asm):
+  FTdx10 DISPLAY disassembly and address references.
+- **RiskAndReward1337** — [`ftdx10-simulator`](https://github.com/RiskAndReward1337/ftdx10-simulator),
+  [`ft-710-simulator`](https://github.com/RiskAndReward1337/ft-710-simulator) and
+  `ftx-1-simulator`: the co-simulation framework used for boot, hook and
+  display testing.
+- **SLTPLAN** — [`DX10_APP`](https://github.com/SLTPLAN/DX10_APP): FTdx10
+  application reference.
+- **sq9pd** — [`Yaesu-FTdx10-mod`](https://github.com/sq9pd/Yaesu-FTdx10-mod):
+  FTdx10 modification reference.
+
+Radio firmware, manuals and band-plan data remain the property of their
+respective owners; ARRL, IARU and RSGB band plans and the POTA/BOTA/DXHeat
+APIs are used as data sources.
+
 ## License
 
 The source code in this repository is released under the **MIT License** — see
