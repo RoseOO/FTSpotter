@@ -68,7 +68,18 @@ The FTdx10 implementation is newer and has had less field time.
 
 ## Releases
 
-Prebuilt **plugin build artifacts only** are published on GitHub Releases.
+Prebuilt build artifacts are published on GitHub Releases:
+
+- **plugin zips** for FT-710 and FTdx10 (`PLUGIN0.BIN` / `PLUGIN1.BIN` only);
+- **`FTSpotter-ESP32-v0.1.0.bin`** — merged ESP32-S3 flash image (bootloader,
+  partition table, OTA data and app) for the DevKitC-1.
+
+Flash the ESP32 image at offset `0x0`:
+
+```bash
+esptool.py --chip esp32s3 -p COMx write_flash 0x0 FTSpotter-ESP32-v0.1.0.bin
+```
+
 No Yaesu firmware is included or redistributed in this repository or in the
 releases. You must obtain the original firmware from Yaesu yourself; the
 build tools here patch it locally.
