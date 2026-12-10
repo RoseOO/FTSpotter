@@ -299,10 +299,6 @@ by others:
 - **sq9pd** — [`Yaesu-FTdx10-mod`](https://github.com/sq9pd/Yaesu-FTdx10-mod):
   FTdx10 modification reference.
 
-Radio firmware, manuals and band-plan data remain the property of their
-respective owners; ARRL, IARU and RSGB band plans and the POTA/BOTA/DXHeat
-APIs are used as data sources.
-
 ## License
 
 The source code in this repository is released under the **MIT License** — see
