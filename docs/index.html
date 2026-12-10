@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTSpotter tools</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px;
+         margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; }
+  .warn { border-left: 4px solid #c60; padding: .5rem .8rem;
+          background: rgba(200,120,0,.12); }
+  .box { border: 1px solid #8884; border-radius: 8px; padding: 1rem;
+         margin: .8rem 0; }
+  label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+  select, input[type=file] { width: 100%; padding: .35rem; }
+  button { margin-top: .8rem; padding: .5rem 1rem; font: inherit; cursor: pointer; }
+  #pstatus { white-space: pre-wrap; margin-top: .7rem; }
+  #pstatus.bad { color: #d33; }
+  #download { display: inline-block; margin-top: .7rem; }
+  code { font-size: .95em; }
+  .small { font-size: .9em; opacity: .8; }
+</style>
+</head>
+<body>
+
+<h1>FTSpotter tools</h1>
+<p class="small">Both tools run entirely in this browser tab. Nothing is uploaded.</p>
+
+<p class="warn"><strong>No support. Do not run this on a radio you could not
+afford to brick.</strong> Read the
+<a href="https://github.com/RoseOO/FTSpotter">README</a> first. The only
+supported stock firmware versions are listed there.</p>
+
+<h2>1. Patch DISPLAY firmware</h2>
+<div class="box">
+  <p class="small">Choose your radio, then the original <code>.SFL</code> you
+  downloaded from Yaesu. The patched file is written locally.</p>
+
+  <label for="radio">Radio</label>
+  <select id="radio"></select>
+
+  <label for="file">Stock DISPLAY .SFL</label>
+  <input id="file" type="file" accept=".SFL,.sfl,application/octet-stream">
+
+  <button id="patch" type="button">Patch</button>
+  <div id="pstatus"></div>
+  <a id="download" hidden download>Download patched SFL</a>
+</div>
+
+<h2>2. Flash the ESP32-S3</h2>
+<div class="box">
+  <p class="small">ESP32-S3-DevKitC-1, connected to this computer with a USB
+  data cable. Use the <strong>USB</strong> or <strong>COM</strong> port for
+  flashing; the radio link uses the port labelled <strong>USB</strong> after
+  flashing. Chrome or Edge on desktop is required.</p>
+
+  <script type="module"
+          src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <esp-web-install-button manifest="flasher/manifest.json">
+    <span slot="unsupported">This browser does not support Web Serial. Use Chrome or Edge on desktop.</span>
+    <span slot="not-allowed">Web Serial is not allowed on this page. Open it over HTTPS (GitHub Pages).</span>
+    <button slot="activate" type="button">Install FTSpotter ESP32 firmware</button>
+  </esp-web-install-button>
+</div>
+
+<h2>Notes</h2>
+<ul class="small">
+  <li>Only the DISPLAY image is modified. Never patch MAIN, IFDSP, SDR or AFCPU.</li>
+  <li>The patcher validates the exact stock image before touching it; an
+      unsupported version is rejected.</li>
+  <li>After flashing the patched DISPLAY file, copy the matching
+      <code>PLUGIN0.BIN</code> / <code>PLUGIN1.BIN</code> to the SD card. See the
+      <a href="https://github.com/RoseOO/FTSpotter/releases">release</a>.</li>
+  <li>FTDX101D is simulator-only; the tool is provided for testing, do not flash
+      a real radio.</li>
+</ul>
+
+</body>
+</html>

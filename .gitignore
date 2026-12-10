@@ -19,3 +19,6 @@ firmware/
 # Python cache
 __pycache__/
 *.pyc
+
+# Web flasher image (our own firmware, served by GitHub Pages)
+!docs/flasher/FTSpotter-ESP32.bin
