@@ -15,6 +15,11 @@ displays spots from a DX cluster on the radio's own scope, adds a tappable
 spot list, click-to-tune, a band-plan strip, and optional waterfall tweaks.
 An ESP32 acts as the USB HID link between the radio and the cluster.
 
+![FTSpotter running on a Yaesu transceiver, showing DX cluster spots on the scope](docs/images/ftspotter-sample.jpg)
+
+*FTSpotter in use: cluster spots drawn on the radio's own scope, with the
+on-screen spot list and tuning controls.*
+
 ## Hardware
 
 The reference build uses an **ESP32-S3-DevKitC-1**. It has two USB ports:
