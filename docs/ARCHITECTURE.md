@@ -71,6 +71,23 @@ Context matters on the FTdx10:
 - **touch** runs in an interrupt/256-byte task context. It must never call
   `svc`, the filesystem, or anything blocking. It only records state.
 
+### FTDX101D (DISPLAY V01-51)
+
+| Hook | Stock site | Purpose |
+|---|---|---|
+| draw | `0x2012E744` (`scope_flush` entry) | plugin draws the markers and list |
+| HID | `0x20138284` | ingest 0x10, queue 0x11/0x12 from the draw task |
+| touch | `0x201020E8` | list/soft-key taps |
+| encoder | E1 call site `0x2010FE40` | SHIFT rotation only; no push button |
+
+The loader is at `0x20436B00`, trampolines at `0x20436A30`. The plugin slot is
+`0x209A0000` with BSS at `0x209B0000`; the loader chains one plugin.
+
+The list is drawn on VDC5 layer 5. The stock VFO/meter layers are hidden while
+the list is open and restarted on close, so no framebuffer snapshot is needed.
+Cursor hide uses `mouse_detach_post` (`0x201101AC`). The port is
+simulator-validated only; see `radio/ftdx101d/README.md`.
+
 ### Scroll and push-button input
 
 The two radios do not have the same user input for the overlay:
@@ -83,15 +100,14 @@ The two radios do not have the same user input for the overlay:
   selected value, and while the list is up the stock FUNC menu is suppressed
   (the key is swallowed so MAIN never opens it). A zero-delta FUNC encoder
   event is treated as the same press.
-- **FTdx10 only has SHIFT rotation; there is no push button.** The SHIFT
-  encoder is part of the DISPLAY unit and is wired to the display processor,
-  not to MAIN's front-panel key matrix. The display reports it in the E1
-  encoder frame (count byte 0), which the loader patched at `0x20113E44`;
-  those turns are forwarded to the overlay as encoder `id 2`. Because the
-  SHIFT knob has no switch, the DX10 overlay does not use a knob press:
-  scrolling is SHIFT-only, and tuning is done with the on-screen TUNE key
-  (or the ESP32 keypad sequence). The loader does not hook the key path on
-  the FTdx10.
+- **FTdx10 and FTDX101D only have SHIFT rotation; there is no push button.**
+  The SHIFT encoder is part of the DISPLAY unit and is wired to the display
+  processor, not to MAIN's front-panel key matrix. The display reports it in
+  the E1 encoder frame (count byte 0), hooked at `0x20113E44` on the FTdx10
+  and `0x2010FE40` on the FTDX101D; those turns are forwarded to the overlay
+  as encoder `id 2`. Because the SHIFT knob has no switch, neither radio uses a
+  knob press: scrolling is SHIFT-only, and tuning is done with the on-screen
+  TUNE key (or the ESP32 keypad sequence). Neither loader hooks the key path.
 
 ## How the SD-card plugin is loaded
 

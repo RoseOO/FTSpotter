@@ -60,7 +60,7 @@ work on each radio and how the SD-card plugins are loaded and allocated in RAM.
 
 - **FT-710** - DISPLAY plugin (SD-card plugin loader)
 - **FTdx10** - DISPLAY plugin (SD-card plugin loader)
-- **FTDX101D** - port in progress; see the warning below
+- **FTDX101D** - simulator-validated; not yet hardware-tested (see warning)
 
 The FTdx10 implementation is newer and has had less field time.
 
@@ -80,6 +80,9 @@ Flash the ESP32 image at offset `0x0`:
 esptool.py --chip esp32s3 -p COMx write_flash 0x0 FTSpotter-ESP32-v0.1.0.bin
 ```
 
+FTDX101D source is included, but **no FTDX101D build artifacts are published**
+in the GitHub release while that port is still simulator-only.
+
 No Yaesu firmware is included or redistributed in this repository or in the
 releases. You must obtain the original firmware from Yaesu yourself; the
 build tools here patch it locally.
@@ -89,7 +92,7 @@ build tools here patch it locally.
 - `esp32/` - ESP32-S3 firmware (ESP-IDF, PlatformIO), web UI, cluster client.
 - `radio/ft710/` - FT-710 DISPLAY plugin sources and loader.
 - `radio/ftdx10/` - FTdx10 DISPLAY plugin sources and loader.
-- `radio/ftdx101d/` - FTDX101D sources (port in progress).
+- `radio/ftdx101d/` - FTDX101D sources (simulator-validated).
 - `radio/common/` - shared overlay core, protocol, band plans.
 - `tools/` - band-plan generator and display-firmware patch/repack tools.
 - `docs/` - architecture, HID protocol and references.
@@ -153,6 +156,34 @@ original DISPLAY firmware from Yaesu yourself and point the build at it:
 
 Alternatively put the `.SFL` in `firmware\` at the repository root. The build
 patches your local copy.
+
+#### Firmware prerequisites
+
+Update **all** modules of the radio to a matching stock release **before**
+flashing the patched DISPLAY image. Only the DISPLAY module is modified by
+FTSpotter; the rest must already be on the versions below (or a newer stock
+release from Yaesu).
+
+| Radio | Module | Stock version |
+|---|---|---|
+| FTdx10 | MAIN | V01-15 |
+| FTdx10 | DISPLAY | V01-06 |
+| FTdx10 | IFDSP | V01-20 |
+| FTdx10 | SDR | V01-00 |
+| FTdx10 | AFCPU | V01-00 |
+| FT-710 | MAIN | V01-12 |
+| FT-710 | DISPLAY | V01-08 |
+| FT-710 | IFDSP | V01-01 |
+| FT-710 | SDR | V01-04 |
+| FTDX101D | MAIN | V01-28 |
+| FTDX101D | DISPLAY | V01-51 |
+| FTDX101D | IFDSP | V01-20 |
+| FTDX101D | SDR | V02-08 |
+| FTDX101D | AFDSP | V01-00 |
+
+These are the versions the project has been tested against. The patchers check
+the DISPLAY version and will refuse an unsupported image. Do not mix a patched
+DISPLAY image from one release with a different MAIN/IFDSP/SDR version.
 
 ### 3. Build
 

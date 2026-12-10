@@ -53,12 +53,12 @@ key entry, so the key hook is not called on that radio.
 |---|---|---|---|
 | `fb_get_layer_addr`, `fb_fill_rect`, `gui_draw_text(_color)`, `time_ms` | yes | yes | yes |
 | `send_view_state` | yes | yes (TX queue) | yes (was direct; being brought forward) |
-| `send_tune` | set but unused (local keys win) | yes | yes (port in progress) |
+| `send_tune` | set but unused (local keys win) | yes | yes |
 | `send_key` | yes (stock soft-key injection) | - | - |
 | `touch_code`, `keypad_open`, `delay_ms` | yes | - | - |
-| `force_redraw`, `layer_hide/show` | yes | yes | yes (port in progress) |
+| `force_redraw`, `layer_hide/show` | yes | yes | layers only |
 | `fb_get_layer_ui` | yes | - | - |
-| `vfo_snapshot` / `vfo_restore` / `vfo_repaint` | - | yes | yes (port in progress) |
+| `vfo_snapshot` / `vfo_restore` / `vfo_repaint` | - | yes | snapshot/restore only |
 | `led_set_one` | yes | - | - |
 | `send_setting`, `send_detail_batch` | yes | yes | yes |
 

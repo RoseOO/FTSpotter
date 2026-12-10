@@ -36,8 +36,8 @@ if ($LASTEXITCODE -ne 0) { throw "loader build failed" }
 if ($LASTEXITCODE -ne 0) { throw "loader objcopy failed" }
 
 function Build-Plugin([int]$Index, [string]$ApiAsm, [string[]]$Sources) {
-    $base = 0x209A0000 + $Index * 0x10000
-    $bss = 0x209A4000 + $Index * 0x4000
+    $base = 0x209A0000
+    $bss = 0x209B0000
     $elf = Join-Path $OutDir "plugin${Index}_ftdx101d.elf"
     $bin = Join-Path $OutDir "PLUGIN$Index.BIN"
     $src = $Sources | ForEach-Object { Join-Path $PSScriptRoot $_ }
@@ -68,10 +68,19 @@ Write-Host ("loader.bin: {0} bytes @ 0x20436B00 (limit 2500)" -f $loaderLen)
 if ($loaderLen -gt 2500) { throw "loader exceeds the 2500-byte budget" }
 
 # 3. Patch the stock SFL with the loader.
+$nm = Join-Path $Toolchain "arm-none-eabi-nm.exe"
+$touchLine = & $nm $loaderElf | Select-String -Pattern 'spot_plugin_touch$'
+if (-not $touchLine) { throw "loader is missing spot_plugin_touch" }
+$touchAddr = [Convert]::ToUInt32((($touchLine.Line -split '\s+')[0]),16) -bor 1
+$encLine = & $nm $loaderElf | Select-String -Pattern 'spot_enc_e1$'
+if (-not $encLine) { throw "loader is missing spot_enc_e1" }
+$encAddr = [Convert]::ToUInt32((($encLine.Line -split '\s+')[0]),16) -bor 1
+
 $stock = Resolve-StockFirmware -Name "FTDX101_DISPLAY_V0151.SFL" -EnvVar "FTDX101D_STOCK"
 $patcher = Join-Path $PSScriptRoot "..\..\tools\patch_display_ftdx101d.py"
 $sfl = Join-Path $OutDir "FTDX101_DISPLAY_V0151_sd.SFL"
-& $Python $patcher $stock $sfl --loader $loaderBin
+if (!(Test-Path $stock)) { throw "stock SFL not found: $stock" }
+& $Python $patcher $stock $sfl --loader $loaderBin --touch-entry ("0x{0:X}" -f $touchAddr) --enc-entry ("0x{0:X}" -f $encAddr)
 if ($LASTEXITCODE -ne 0) { throw "patcher failed" }
 
 Write-Host ""
