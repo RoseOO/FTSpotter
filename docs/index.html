@@ -34,6 +34,22 @@ afford to brick.</strong> Read the
 <a href="https://github.com/RoseOO/FTSpotter">README</a> first. The only
 supported stock firmware versions are listed there.</p>
 
+<div id="gate" class="box">
+  <p><strong>Before you continue:</strong></p>
+  <ul class="small">
+    <li>This modifies your radio's DISPLAY firmware. A mistake can brick the
+        radio or leave the display unusable.</li>
+    <li>There is no support and no warranty. Do not do this on a radio you
+        could not afford to lose.</li>
+    <li>You must be able to recover the radio (for example with JTAG or a
+        service centre) if something goes wrong.</li>
+    <li>Only the exact stock firmware versions listed in the README are
+        supported. Newer Yaesu releases are not supported.</li>
+  </ul>
+  <button id="accept" type="button" disabled>I understand the risks - show tools (5)</button>
+</div>
+
+<div id="tools" hidden>
 <h2>1. Patch DISPLAY firmware</h2>
 <div class="box">
   <p class="small">Choose your radio, then the original <code>.SFL</code> you
@@ -92,6 +108,30 @@ supported stock firmware versions are listed there.</p>
   </esp-web-install-button>
 </div>
 
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById("accept");
+  var gate = document.getElementById("gate");
+  var tools = document.getElementById("tools");
+  var left = 5;
+  var t = setInterval(function () {
+    left--;
+    if (left <= 0) {
+      clearInterval(t);
+      btn.disabled = false;
+      btn.textContent = "I understand the risks - show tools";
+    } else {
+      btn.textContent = "I understand the risks - show tools (" + left + ")";
+    }
+  }, 1000);
+  btn.addEventListener("click", function () {
+    gate.hidden = true;
+    tools.hidden = false;
+  });
+})();
+</script>
 <script src="patches.js"></script>
 <script src="patcher.js"></script>
 
