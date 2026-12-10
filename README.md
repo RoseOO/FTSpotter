@@ -87,8 +87,25 @@ button). The SPOTS soft key always works regardless.
 Prebuilt build artifacts are published on GitHub Releases:
 
 - **plugin zips** for FT-710 and FTdx10 (`PLUGIN0.BIN` / `PLUGIN1.BIN` only);
-- **`FTSpotter-ESP32-v0.1.0.bin`** — merged ESP32-S3 flash image (bootloader,
+- **`FTSpotter-ESP32-v0.1.0.bin`** - merged ESP32-S3 flash image (bootloader,
   partition table, OTA data and app) for the DevKitC-1.
+
+### Install in three steps
+
+1. **Patch the DISPLAY firmware** with your own stock `.SFL` — use the
+   [web patcher](https://roseoo.github.io/FTSpotter/) or the build scripts.
+2. **Flash the patched DISPLAY firmware** using the radio's normal update
+   procedure. Keep the original stock file as a backup.
+3. **Download the plugin build for your radio** from the
+   [Releases page](https://github.com/RoseOO/FTSpotter/releases) and copy it to
+   the SD card:
+   - **FT-710:** `FTSpotter-FT-710-v0.1.0.zip` →
+     `PLUGIN0.BIN` (and optional `PLUGIN1.BIN`) to `I:\FT-710\PLUGINS\`.
+   - **FTdx10:** `FTSpotter-FTdx10-v0.1.0.zip` →
+     `PLUGIN0.BIN` and `PLUGIN1.BIN` to `I:\FTDX10\PLUGINS\`.
+
+   The plugin must match the build the patched SFL came from. If the plugin
+   files are missing the radio simply boots stock; it is safe to remove them.
 
 Flash the ESP32 image at offset `0x0`:
 
