@@ -269,6 +269,9 @@ DISPLAY firmware removes the patch.
 
 ## Recovery
 
+- FT-710: to force the stock recovery path, **hold DNR + A/B + QMB and power
+  the radio on**. This is the key-6 maintenance/recovery combination; the
+  loader checks for it before doing anything, so the plugin is not loaded.
 - FT-710 / FTdx10: removing the SD card prevents the plugin loader from
   loading anything; the radio can boot stock display firmware.
 - To remove the loader entirely, flash the original, unmodified Yaesu
