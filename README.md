@@ -53,13 +53,14 @@ boot. Once it has joined your network, the same UI is reachable at the address
 shown on the status page (use your router's DHCP list if you do not know it).
 The access point stays available as a fallback.
 
-See [`ARCHITECTURE.md`](ARCHITECTURE.md) for how the DISPLAY hooks work on
-each radio and how the SD-card plugins are loaded and allocated in RAM.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for how the DISPLAY hooks
+work on each radio and how the SD-card plugins are loaded and allocated in RAM.
 
 ## Supported radios
 
-- **FT-710** — DISPLAY plugin (SD-card plugin loader)
-- **FTdx10** — DISPLAY plugin (SD-card plugin loader)
+- **FT-710** - DISPLAY plugin (SD-card plugin loader)
+- **FTdx10** - DISPLAY plugin (SD-card plugin loader)
+- **FTDX101D** - port in progress; see the warning below
 
 The FTdx10 implementation is newer and has had less field time.
 
@@ -74,11 +75,27 @@ build tools here patch it locally.
 
 ## Repository layout
 
-- `esp32/` — ESP32-S3 firmware (ESP-IDF, PlatformIO), web UI, cluster client.
-- `radio/ft710/` — FT-710 DISPLAY plugin sources and loader.
-- `radio/ftdx10/` — FTdx10 DISPLAY plugin sources and loader.
-- `radio/common/` — shared overlay core, protocol, band plans.
-- `tools/` — band-plan generator and display-firmware patch/repack tools.
+- `esp32/` - ESP32-S3 firmware (ESP-IDF, PlatformIO), web UI, cluster client.
+- `radio/ft710/` - FT-710 DISPLAY plugin sources and loader.
+- `radio/ftdx10/` - FTdx10 DISPLAY plugin sources and loader.
+- `radio/ftdx101d/` - FTDX101D sources (port in progress).
+- `radio/common/` - shared overlay core, protocol, band plans.
+- `tools/` - band-plan generator and display-firmware patch/repack tools.
+- `docs/` - architecture, HID protocol and references.
+
+## Documentation
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) - hooks, SD plugin loading,
+  RAM allocations and scroll input per radio.
+- [`docs/HID_PROTOCOL.md`](docs/HID_PROTOCOL.md) - complete USB HID report
+  contract between the ESP32 and the DISPLAY plugin.
+- [`docs/REFERENCES.md`](docs/REFERENCES.md) - external and in-repo references.
+- [`esp32/README.md`](esp32/README.md) - bridge firmware, Wi-Fi, web UI.
+- [`radio/ft710/README.md`](radio/ft710/README.md),
+  [`radio/ftdx10/README.md`](radio/ftdx10/README.md),
+  [`radio/ftdx101d/README.md`](radio/ftdx101d/README.md) - model details.
+- [`radio/common/README.md`](radio/common/README.md) - what the shared core
+  uses.
 
 ## Building
 
