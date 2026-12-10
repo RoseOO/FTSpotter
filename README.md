@@ -93,8 +93,24 @@ powershell -ExecutionPolicy Bypass -File tools\install_toolchain.ps1
 It locates or installs the Arm GNU Toolchain (`arm-none-eabi`) and PlatformIO
 Core. Python 3 must already be installed. The build scripts also accept:
 
-- `FTS_ARM_TOOLCHAIN` — folder containing `arm-none-eabi-gcc.exe`
-- `FTS_PYTHON` — path to `python.exe`
+- `FTS_ARM_TOOLCHAIN` - folder containing `arm-none-eabi-gcc.exe`
+- `FTS_PYTHON` - path to `python.exe`
+
+Tested versions (what the current release artifacts were built with):
+
+| Tool | Version |
+|---|---|
+| Windows PowerShell | 5.1+ (Windows 10/11) |
+| Python | 3.13 (3.11+ expected to work) |
+| `keystone-engine` (SFL patchers) | current PyPI release |
+| Arm GNU Toolchain | GNU Arm Embedded **7-2017-q4-major** (`arm-none-eabi-gcc` 7.2.1), via PlatformIO `toolchain-gccarmnoneeabi` |
+| PlatformIO Core | **6.2.0** |
+| ESP32 platform | `espressif32@6.12.0`, ESP-IDF **5.5.0** |
+
+The installer uses the PlatformIO toolchain package by default; pin a different
+one with `-ToolchainVersion <version>` if needed. Newer Arm GCC releases will
+probably build the plugins, but they are not what the released binaries were
+tested with.
 
 ### 2. Stock firmware
 
