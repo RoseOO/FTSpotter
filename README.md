@@ -64,6 +64,10 @@ work on each radio and how the SD-card plugins are loaded and allocated in RAM.
 
 The FTdx10 implementation is newer and has had less field time.
 
+On the FT-710, the **ZIN/SPOT** button can optionally be mapped to open and
+close the spots menu (enable the spot key in the ESP32 settings and learn the
+button). The SPOTS soft key always works regardless.
+
 **FTdx101D is unfinished do not flash it to a real radio**
 
 ## Releases

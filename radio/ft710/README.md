@@ -48,6 +48,12 @@ selected spot (or applies a setting), and the stock FUNC menu is suppressed.
 The FT-710 plugin also injects stock FREQ/digit/ENTER soft keys for local
 tuning, so it does not use the ESP-driven keypad path.
 
+The **ZIN/SPOT** front-panel button can be mapped to open/close the spots
+menu. In the ESP32 web UI, enable the spot key and use its learn function, then
+press ZIN/SPOT; the plugin stores that key code and toggles the list with it.
+While the list is open the key is consumed, so it never opens the stock menu
+by accident. Mapping is optional; the SPOTS soft key always works.
+
 The mouse cursor is hidden with `mouse_detach_post` (`0x20113EA0`); cursor
 visibility is `0x20113F50`.
 
