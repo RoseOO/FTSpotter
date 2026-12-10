@@ -91,9 +91,10 @@
       const p = selected();
       const el = $("firmware");
       if (!p || !p.modules) { el.textContent = ""; return; }
-      el.textContent = "Required stock firmware: " +
+      el.textContent =
+        "Before you continue, make sure your radio is running exactly: " +
         p.modules.map((m) => m[0] + " " + m[1]).join("  ·  ") +
-        ". Only these versions are supported.";
+        ". Other versions are not supported.";
     }
     sel.addEventListener("change", showFirmware);
     showFirmware();
