@@ -218,6 +218,16 @@ DISPLAY firmware removes the patch.
   JTAG or service-level access. If that is outside your ability, do not
   install these modifications.
 
+## License
+
+The source code in this repository is released under the **MIT License** — see
+[`LICENSE`](LICENSE).
+
+This license covers only the FTSpotter code. Yaesu firmware, documentation and
+other vendor material remain the property of their owners, are **not** covered
+by this license, and are not distributed here. Any patched firmware you build
+from your own stock image is for your own use.
+
 ## Legal / no warranty
 
 Unofficial, not approved by Yaesu. Use entirely at your own risk, with no
