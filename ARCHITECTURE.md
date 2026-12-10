@@ -40,8 +40,8 @@ nothing to load, and it stays inert.
 | menu | `0x20130558` (`gui_update_layers`) | plugin menu/status tab before the flush |
 | HID | `0x2013C534` | plugin receives 0x10 reports and queues view state |
 | touch | `0x20102138`-family | plugin consumes taps on the spot list/soft keys |
-| encoder | SHIFT encoder path | plugin scrolls the list and keeps MAIN's count consistent |
-| key | front-panel key path | plugin consumes list navigation keys |
+| encoder | `mainlink_send_enc` (`0x20115780`) | FUNC knob rotation scrolls the list/settings |
+| key | `mainlink_send_key` | FUNC knob push: tune selected row / apply setting |
 | LED | `0x20117054` | optional tuner-LED mask override |
 
 The FT-710 loader is at `0x20425A20`, trampolines at `0x204259A0`.
@@ -55,8 +55,8 @@ spot overlay and PLUGIN1 is the optional waterfall plugin.
 |---|---|---|
 | draw/overlay | `0x2012FDB8`, just before `scope_flush (0x20132F48)` | plugin draws on the same framebuffer layer as the stock UI |
 | HID | `0x2013B778` (interrupt-IN completion) | plugin sees reports and queues its own |
-| touch | `0x20102138` | list/soft-key taps |
-| encoder | `0x20113E44` | SHIFT scroll |
+| touch | `0x20102138` | list/soft-key taps, including TUNE |
+| encoder | E1 encoder frame (`0x20113E44`) | SHIFT rotation only; no push button |
 
 The FTdx10 loader is at `0x204259EC`, trampolines at `0x2042596C`.
 The plugin slot is `0x209820C0` with BSS at `0x2098A0C0`.
@@ -70,6 +70,28 @@ Context matters on the FTdx10:
   so radio-to-ESP reports are queued and drained one per draw frame.
 - **touch** runs in an interrupt/256-byte task context. It must never call
   `svc`, the filesystem, or anything blocking. It only records state.
+
+### Scroll and push-button input
+
+The two radios do not have the same user input for the overlay:
+
+- **FT-710 uses the FUNC knob, including its push button.** The loader
+  redirects the two `mainlink_send_enc` call sites and `mainlink_send_key`.
+  FUNC rotation (`encoder id 2`) moves the list selection or changes the
+  settings row. Pressing the FUNC knob is a real switch: while the list is
+  open it tunes the selected spot, while settings are open it applies the
+  selected value, and while the list is up the stock FUNC menu is suppressed
+  (the key is swallowed so MAIN never opens it). A zero-delta FUNC encoder
+  event is treated as the same press.
+- **FTdx10 only has SHIFT rotation; there is no push button.** The SHIFT
+  encoder is part of the DISPLAY unit and is wired to the display processor,
+  not to MAIN's front-panel key matrix. The display reports it in the E1
+  encoder frame (count byte 0), which the loader patched at `0x20113E44`;
+  those turns are forwarded to the overlay as encoder `id 2`. Because the
+  SHIFT knob has no switch, the DX10 overlay does not use a knob press:
+  scrolling is SHIFT-only, and tuning is done with the on-screen TUNE key
+  (or the ESP32 keypad sequence). The loader does not hook the key path on
+  the FTdx10.
 
 ## How the SD-card plugin is loaded
 
