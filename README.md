@@ -100,9 +100,13 @@ Prebuilt build artifacts are published on GitHub Releases:
    [Releases page](https://github.com/RoseOO/FTSpotter/releases) and copy it to
    the SD card:
    - **FT-710:** `FTSpotter-FT-710-v0.1.0.zip` →
-     `PLUGIN0.BIN` (and optional `PLUGIN1.BIN`) to `I:\FT-710\PLUGINS\`.
+     `I:\FT-710\PLUGINS\`:
+     `PLUGIN0.BIN` is the spot plugin, `PLUGIN1.BIN` is the optional
+     waterfall mods plugin.
    - **FTdx10:** `FTSpotter-FTdx10-v0.1.0.zip` →
-     `PLUGIN0.BIN` and `PLUGIN1.BIN` to `I:\FTDX10\PLUGINS\`.
+     `I:\FTDX10\PLUGINS\`:
+     `PLUGIN0.BIN` is the spot plugin, `PLUGIN1.BIN` is the waterfall mods
+     plugin.
 
    The plugin must match the build the patched SFL came from. If the plugin
    files are missing the radio simply boots stock; it is safe to remove them.
