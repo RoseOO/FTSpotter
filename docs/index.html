@@ -103,8 +103,9 @@ supported stock firmware versions are listed there.</p>
 <div class="box">
   <p class="small">ESP32-S3-DevKitC-1, connected to this computer with a USB
   data cable. Flash through the <strong>COM/UART</strong> port (the
-  USB-to-serial bridge). The port labelled <strong>USB</strong> is only for the
-  radio link after flashing. Chrome or Edge on desktop is required.</p>
+  USB-to-serial bridge). <strong>Do not connect it to the radio while
+  flashing</strong> — only the computer should be connected. Chrome or Edge on
+  desktop is required.</p>
 
   <script type="module"
           src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
@@ -127,9 +128,11 @@ supported stock firmware versions are listed there.</p>
         that is done.</li>
   </ol>
 
-  <p class="small">When setup is done, unplug the COM/UART cable and connect
-  the ESP32's USB-C port labelled <strong>USB</strong> to the <strong>USB port
-  on the radio</strong>. The COM/UART port is only for flashing and logs.</p>
+  <p class="small"><strong>After flashing and setup are finished</strong>,
+  unplug the COM/UART cable (and the computer), then connect the ESP32's
+  USB-C port labelled <strong>USB</strong> to the <strong>USB port on the
+  radio</strong>. Do not leave it connected to the computer and the radio at
+  the same time. The COM/UART port is only for flashing and logs.</p>
 </div>
 
 </div>
