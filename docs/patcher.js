@@ -1,7 +1,7 @@
 /* Bare-bones browser patcher for FTSpotter DISPLAY firmware.
  *
  * The file never leaves the browser.  Patch operations are generated from the
- * release loaders by tools/export_web_patches.py; this script only decodes the
+ * release loaders by tools/patcher/export_web_patches.py; this script only decodes the
  * stock SFL, applies the byte changes, re-encodes it and fixes the CRC line.
  */
 (function () {

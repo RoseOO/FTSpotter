@@ -651,13 +651,13 @@ def main():
         epilog="""
 Examples:
   Analyze all SFL files in a directory:
-    python tools/yaesu_ft710_firmware.py analyze ./firmware/
+    python tools/patcher/yaesu_ft710_firmware.py analyze ./firmware/
 
   Extract firmware from a single file:
-    python tools/yaesu_ft710_firmware.py extract FT-710_MAIN_V0112.SFL -o ./output/
+    python tools/patcher/yaesu_ft710_firmware.py extract FT-710_MAIN_V0112.SFL -o ./output/
 
   Create SFL from raw binary (valid salted-CRC-32 tag line):
-    python tools/yaesu_ft710_firmware.py repack firmware.bin output.SFL -t SR
+    python tools/patcher/yaesu_ft710_firmware.py repack firmware.bin output.SFL -t SR
         """,
     )
 

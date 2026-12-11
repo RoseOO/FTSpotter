@@ -7,7 +7,7 @@
  *   spot_overlay_tick()    from a task every ~100 ms (expiry + view heartbeat)
  *   spot_overlay_draw()    from the scope marker hook, after the stock scope
  *
- * No libc is required.  The layout mirrors tools/spot_layout.py:
+ * No libc is required.  The layout mirrors tools/dev/spot_layout.py:
  *   - map frequency to x with the stock dial/scope_start/span rule;
  *   - cluster spots within SPOT_CLUSTER_PX of each other;
  *   - stack a cluster's callsigns on consecutive label rows;

@@ -1,7 +1,7 @@
 # Shared helpers for the FTSpotter build scripts.  Dot-source this file:
-#   . (Join-Path $PSScriptRoot "..\..\tools\common.ps1")
+#   . (Join-Path $PSScriptRoot "..\..\tools\build\common.ps1")
 #
-# Nothing here writes outside the repository.  Run tools\install_toolchain.ps1
+# Nothing here writes outside the repository.  Run tools\build\install_toolchain.ps1
 # if Resolve-ArmToolchain cannot find a compiler.
 
 function Resolve-ArmToolchain {
@@ -32,7 +32,7 @@ function Resolve-ArmToolchain {
     }
 
     throw ("Arm GNU toolchain (arm-none-eabi-gcc) not found.`n" +
-        "Run 'powershell -ExecutionPolicy Bypass -File tools\install_toolchain.ps1'`n" +
+        "Run 'powershell -ExecutionPolicy Bypass -File tools\build\install_toolchain.ps1'`n" +
         "or set FTS_ARM_TOOLCHAIN to the folder containing arm-none-eabi-gcc.exe.")
 }
 

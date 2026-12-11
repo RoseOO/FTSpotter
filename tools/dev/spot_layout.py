@@ -15,8 +15,8 @@ It also renders a preview PNG with PIL so the layout can be checked
 without a radio.
 
 Usage:
-    python tools/spot_layout.py --preview analysis_output/spot_preview.png
-    python tools/spot_layout.py --test
+    python tools/dev/spot_layout.py --preview analysis_output/spot_preview.png
+    python tools/dev/spot_layout.py --test
 """
 import argparse
 import math

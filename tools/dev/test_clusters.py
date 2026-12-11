@@ -2,7 +2,7 @@
 Probe DX-cluster telnet servers: connect, log in, ask for spots, count spots.
 
 Usage:
-    python tools/test_clusters.py [--call M1RXO] [--seconds 10] [host:port ...]
+    python tools/dev/test_clusters.py [--call M1RXO] [--seconds 10] [host:port ...]
 
 With no host arguments the built-in candidate list is probed.  The script
 recognises both spot formats:

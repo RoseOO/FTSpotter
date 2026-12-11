@@ -8,12 +8,12 @@ trampolines, applies the hooks, writes the loader/extras, then re-encodes the
 payload and writes the SFL tag line and salted CRC.
 
 Examples:
-    python tools/patch_display.py --model ft710 ORIG.SFL OUT.SFL \
+    python tools/patcher/patch_display.py --model ft710 ORIG.SFL OUT.SFL \
         --loader build/ft710/loader.bin \
         --menu-draw 0x... --led-entry 0x... --touch-entry 0x... \
         --enc-entry 0x... --key-entry 0x...
 
-    python tools/patch_display.py --model ftdx10 ORIG.SFL OUT.SFL \
+    python tools/patcher/patch_display.py --model ftdx10 ORIG.SFL OUT.SFL \
         --loader build/ftdx10/loader_ftdx10.bin \
         --touch-entry 0x... --enc-entry 0x...
 

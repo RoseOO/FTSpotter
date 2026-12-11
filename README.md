@@ -188,8 +188,8 @@ build tools here patch it locally.
 - `radio/ftdx10/` - FTdx10 DISPLAY plugin sources and loader.
 - `radio/ftdx101d/` - FTDX101D sources (simulator-validated).
 - `radio/common/` - shared overlay core, protocol, band plans.
-- `tools/` - unified DISPLAY SFL patcher/profiles, band-plan generator and
-  repack tools.
+- `tools/` - toolchain installer (`build/`), unified DISPLAY patcher
+  (`patcher/`), band-plan generators (`bandplans/`) and dev helpers (`dev/`).
 - `docs/` - architecture, HID protocol and references.
 
 ## Documentation
@@ -213,7 +213,7 @@ build tools here patch it locally.
 Run the installer once on Windows:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\install_toolchain.ps1
+powershell -ExecutionPolicy Bypass -File tools\build\install_toolchain.ps1
 ```
 
 It locates or installs the Arm GNU Toolchain (`arm-none-eabi`) and PlatformIO
@@ -304,11 +304,11 @@ run:
 
 | Radio | Patcher | Stock firmware |
 |---|---|---|
-| FT-710 | `tools\patch_display.py --model ft710` | `FT-710_DISPLAY_V0108.SFL` |
-| FTdx10 | `tools\patch_display.py --model ftdx10` | `FTDX10_DISPLAY_V0106.SFL` |
-| FTDX101D | `tools\patch_display.py --model ftdx101d` | `FTDX101_DISPLAY_V0151.SFL` |
+| FT-710 | `tools\patcher\patch_display.py --model ft710` | `FT-710_DISPLAY_V0108.SFL` |
+| FTdx10 | `tools\patcher\patch_display.py --model ftdx10` | `FTDX10_DISPLAY_V0106.SFL` |
+| FTDX101D | `tools\patcher\patch_display.py --model ftdx101d` | `FTDX101_DISPLAY_V0151.SFL` |
 
-Per-radio settings live in `tools\display_patch\profiles\`; the SFL codec,
+Per-radio settings live in `tools\patcher\display_patch\profiles\`; the SFL codec,
 ARM helpers and patch pipeline are shared.
 
 The patch:
@@ -334,14 +334,14 @@ Outputs land in `build\<radio>\`: `loader*.bin`, `PLUGIN*.BIN`, the patched
 Manual patch, if needed:
 
 ```bash
-python tools/patch_display.py --model ft710 \
+python tools/patcher/patch_display.py --model ft710 \
     /path/to/FT-710_DISPLAY_V0108.SFL \
     build/ft710/FT-710_DISPLAY_V0108_sd.SFL \
     --loader build/ft710/loader.bin
 ```
 
 ```bash
-python tools/patch_display.py --model ftdx10 \
+python tools/patcher/patch_display.py --model ftdx10 \
     /path/to/FTDX10_DISPLAY_V0106.SFL \
     build/ftdx10/FTDX10_DISPLAY_V0106_sd.SFL \
     --loader build/ftdx10/loader_ftdx10.bin \

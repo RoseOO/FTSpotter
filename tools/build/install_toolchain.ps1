@@ -1,6 +1,6 @@
 # Install or locate the tools needed to build FTSpotter.
 #
-#   powershell -ExecutionPolicy Bypass -File tools\install_toolchain.ps1
+#   powershell -ExecutionPolicy Bypass -File tools\build\install_toolchain.ps1
 #
 # Installs:
 #   - Arm GNU Toolchain (arm-none-eabi) for the DISPLAY plugins

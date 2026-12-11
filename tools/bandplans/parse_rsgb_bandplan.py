@@ -9,8 +9,8 @@ extracts those ranges, shortens the usage text for the radio's 10 px font and
 prints a C table suitable for ``radio/common/spot_bandplan.h``.
 
 Usage:
-    python tools/parse_rsgb_bandplan.py --cache %TEMP%/rsgb_bp
-    python tools/parse_rsgb_bandplan.py --emit
+    python tools/bandplans/parse_rsgb_bandplan.py --cache %TEMP%/rsgb_bp
+    python tools/bandplans/parse_rsgb_bandplan.py --emit
 """
 from __future__ import annotations
 
