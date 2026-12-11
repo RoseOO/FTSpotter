@@ -132,6 +132,21 @@ Flash the ESP32 image at offset `0x0`:
 esptool.py --chip esp32s3 -p COMx write_flash 0x0 FTSpotter-ESP32-v0.1.0.bin
 ```
 
+### Expected patched firmware hashes
+
+For the current release/commit, a correctly patched SFL has these tag CRCs and
+SHA-256 hashes. The web patcher verifies the SHA-256 before offering the
+download.
+
+| Radio | DISPLAY | Tag CRC | Patched SFL SHA-256 |
+|---|---|---|---|
+| FT-710 | V01-08 | `4B313D58` | `C96EFB5648AB82072F91ECF0BC8A2A36198751315ADC0F2092FF6C20C742BD50` |
+| FTdx10 | V01-06 | `2040E1B6` | `53246C0F624F1E4E89A55AD53407258A264E841EDE3194B5617A24439E42D263` |
+| FTDX101D | V01-51 | `914246F8` | `30426DD2BA82620F366238A1D40B12426751E256458A44F37171D34E118B0C84` |
+
+Hashes change when a loader or hook address changes, so match them to the
+release you downloaded.
+
 FTDX101D source is included, but **no FTDX101D build artifacts are published**
 in the GitHub release while that port is still simulator-only.
 

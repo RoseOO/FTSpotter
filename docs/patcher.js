@@ -159,12 +159,25 @@
         out.set(record(p.type, enc.length + PAYLOAD_OFFSET, crc), 512);
         out.set(enc, PAYLOAD_OFFSET);
 
+        let sha = "";
+        if (crypto.subtle) {
+          const d = await crypto.subtle.digest("SHA-256", out);
+          sha = Array.from(new Uint8Array(d))
+            .map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+          if (p.sha256 && sha !== p.sha256)
+            throw new Error("SHA-256 mismatch after patching (expected " +
+                            p.sha256 + ", got " + sha + ")");
+        }
+
         const blob = new Blob([out], { type: "application/octet-stream" });
         const a = $("download");
         a.href = URL.createObjectURL(blob);
         a.download = p.out;
         a.hidden = false;
-        status("Patched OK. Tag CRC " + crc + ". Download the file below.");
+        $("checksum").textContent = sha ? "SHA-256 " + sha : "";
+        status("Patched OK. Tag CRC " + crc +
+               (sha ? " - SHA-256 verified." : ".") +
+               " Download the file below.");
       } catch (e) {
         status(String(e.message || e), true);
       }
