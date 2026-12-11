@@ -148,11 +148,12 @@ Current build:
 
 ## Spot capacity
 
-Both the ESP32 store and the radio plugin use the same `SPOT_MAX`.
+The ESP32 and the radio have separate spot stores with different limits.
 
 | Limit | Value | Notes |
 |---|---|---|
-| Stored spots per radio | **216** | ESP32 store and radio plugin (`SPOT_MAX`) |
+| Stored spots on the radio | **216** | `SPOT_MAX` in `radio/common/spot_overlay.h` |
+| Stored spots on the ESP32 | **256** | `SPOT_MAX` in `esp32/include/spot_config.h` |
 | On-screen visible markers | up to **64** | `SPOT_VIS_MAX`; clustered when close |
 | Label rows | **32** | `SPOT_MAX_LABELS`, 10 rows on screen at once |
 | List page | **10 rows** | scrolls through the full set |
@@ -160,9 +161,10 @@ Both the ESP32 store and the radio plugin use the same `SPOT_MAX`.
 | Default spot TTL | 2 min | settable 2–10 min |
 | Spot text fields | call 10, spotter 8, ref 10, source 8, comment 16 bytes | wire/storage limits |
 
-When the store reaches 216, the oldest entry is overwritten. The radio also
-expires spots by TTL and hides out-of-span spots at draw time; the list shows
-the whole retained set.
+When the ESP32 store reaches 256, the oldest entry is overwritten; the radio
+store does the same at 216, so a burst larger than the radio's capacity is
+trimmed oldest-first. The radio also expires spots by TTL and hides out-of-span
+spots at draw time; the list shows the whole retained set.
 
 ## Bandwidth/capacity notes
 
