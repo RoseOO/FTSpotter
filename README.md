@@ -2,7 +2,7 @@
 
 > **NO SUPPORT IS PROVIDED FOR THESE MODIFICATIONS.**
 >
-> **This also means do not email me about how to install it, I won't respond. Eventually I will make an easy route to patch and run it**
+> **This also means do not email me about how to install it, I won't respond. There is now a web patcher and plenty of documentation**
 >
 > ** For bugs please raise an issue or a PR **
 >
