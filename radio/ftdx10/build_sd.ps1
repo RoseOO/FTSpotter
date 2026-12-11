@@ -86,9 +86,9 @@ if (-not $encLine) { throw "loader is missing spot_enc_e1" }
 $encAddr = [Convert]::ToUInt32((($encLine.Line -split '\s+')[0]),16) -bor 1
 
 $stock = Resolve-StockFirmware -Name "FTDX10_DISPLAY_V0106.SFL" -EnvVar "FTDX10_STOCK"
-$patcher = Join-Path $PSScriptRoot "..\..\tools\patch_display_ftdx10.py"
+$patcher = Join-Path $PSScriptRoot "..\..\tools\patch_display.py"
 $sfl = Join-Path $OutDir "FTDX10_DISPLAY_V0106_sd.SFL"
-& $Python $patcher $stock $sfl --loader $loaderBin --touch-entry ("0x{0:X}" -f $touchAddr) --enc-entry ("0x{0:X}" -f $encAddr)
+& $Python $patcher --model ftdx10 $stock $sfl --loader $loaderBin --touch-entry ("0x{0:X}" -f $touchAddr) --enc-entry ("0x{0:X}" -f $encAddr)
 if ($LASTEXITCODE -ne 0) { throw "patcher failed" }
 
 Write-Host ""

@@ -97,9 +97,9 @@ $keyAddr = [Convert]::ToUInt32((($keyLine.Line -split '\s+')[0]),16) -bor 1
 
 # 3. Patch the stock SFL with the loader and the 213-row waterfall ring.
 $stock = Resolve-StockFirmware -Name "FT-710_DISPLAY_V0108.SFL" -EnvVar "FT710_STOCK"
-$patcher = Join-Path $PSScriptRoot "..\..\tools\patch_display_ft710.py"
+$patcher = Join-Path $PSScriptRoot "..\..\tools\patch_display.py"
 $sfl = Join-Path $OutDir "FT-710_DISPLAY_V0108_sd.SFL"
-& $Python $patcher $stock $sfl --plugin $loaderBin --menu-draw ("0x{0:X}" -f $menuAddr) --led-entry ("0x{0:X}" -f $ledAddr) --touch-entry ("0x{0:X}" -f $touchAddr) --enc-entry ("0x{0:X}" -f $encAddr) --key-entry ("0x{0:X}" -f $keyAddr)
+& $Python $patcher --model ft710 $stock $sfl --loader $loaderBin --menu-draw ("0x{0:X}" -f $menuAddr) --led-entry ("0x{0:X}" -f $ledAddr) --touch-entry ("0x{0:X}" -f $touchAddr) --enc-entry ("0x{0:X}" -f $encAddr) --key-entry ("0x{0:X}" -f $keyAddr)
 if ($LASTEXITCODE -ne 0) { throw "patcher failed" }
 
 Write-Host ""

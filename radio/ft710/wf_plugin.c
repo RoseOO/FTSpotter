@@ -11,7 +11,7 @@
  *     under their signals.
  *
  * The image SFL must carry the 213-row waterfall ring patch (built with
- * patch_display_ft710.py --ring).  Config arrives in SPOT_MSG_CONFIG bytes
+ * patch_display.py --model ft710 --ring).  Config arrives in SPOT_MSG_CONFIG bytes
  * 14/15.
  */
 #include <stdint.h>

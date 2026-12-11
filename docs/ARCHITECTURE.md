@@ -12,7 +12,7 @@ reflashing the radio.
 ## Why a loader in the firmware at all?
 
 The stock DISPLAY application has no plugin API. The only way to run our code
-inside it is to redirect a few of its own function calls. The patchers write
+inside it is to redirect a few of its own function calls. The patcher writes
 ARM trampolines into a free hole in the stock image; each trampoline calls the
 loader entry point and then the original instruction/function.
 

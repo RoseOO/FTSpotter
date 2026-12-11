@@ -188,7 +188,8 @@ build tools here patch it locally.
 - `radio/ftdx10/` - FTdx10 DISPLAY plugin sources and loader.
 - `radio/ftdx101d/` - FTDX101D sources (simulator-validated).
 - `radio/common/` - shared overlay core, protocol, band plans.
-- `tools/` - band-plan generator and display-firmware patch/repack tools.
+- `tools/` - unified DISPLAY SFL patcher/profiles, band-plan generator and
+  repack tools.
 - `docs/` - architecture, HID protocol and references.
 
 ## Documentation
@@ -227,7 +228,7 @@ Tested versions (what the current release artifacts were built with):
 |---|---|
 | Windows PowerShell | 5.1+ (Windows 10/11) |
 | Python | 3.13 (3.11+ expected to work) |
-| `keystone-engine` (SFL patchers) | current PyPI release |
+| `keystone-engine` (SFL patcher) | current PyPI release |
 | Arm GNU Toolchain | GNU Arm Embedded **7-2017-q4-major** (`arm-none-eabi-gcc` 7.2.1), via PlatformIO `toolchain-gccarmnoneeabi` |
 | PlatformIO Core | **6.2.0** |
 | ESP32 platform | `espressif32@6.12.0`, ESP-IDF **5.5.0** |
@@ -274,7 +275,7 @@ FTSpotter; the rest must already be on these versions.
 | FTDX101D | SDR | V02-08 |
 | FTDX101D | AFDSP | V01-00 |
 
-These are the **only supported versions**. The patchers check the DISPLAY
+These are the **only supported versions**. The patcher checks the DISPLAY
 version and will refuse anything else. Do not install the patched image on a
 radio whose other modules differ from this table; newer Yaesu releases are not
 supported.
@@ -303,9 +304,12 @@ run:
 
 | Radio | Patcher | Stock firmware |
 |---|---|---|
-| FT-710 | `tools\patch_display_ft710.py` | `FT-710_DISPLAY_V0108.SFL` |
-| FTdx10 | `tools\patch_display_ftdx10.py` | `FTDX10_DISPLAY_V0106.SFL` |
-| FTDX101D | `tools\patch_display_ftdx101d.py` | `FTDX101_DISPLAY_V0151.SFL` |
+| FT-710 | `tools\patch_display.py --model ft710` | `FT-710_DISPLAY_V0108.SFL` |
+| FTdx10 | `tools\patch_display.py --model ftdx10` | `FTDX10_DISPLAY_V0106.SFL` |
+| FTDX101D | `tools\patch_display.py --model ftdx101d` | `FTDX101_DISPLAY_V0151.SFL` |
+
+Per-radio settings live in `tools\display_patch\profiles\`; the SFL codec,
+ARM helpers and patch pipeline are shared.
 
 The patch:
 
@@ -330,22 +334,24 @@ Outputs land in `build\<radio>\`: `loader*.bin`, `PLUGIN*.BIN`, the patched
 Manual patch, if needed:
 
 ```bash
-python tools/patch_display_ft710.py \
+python tools/patch_display.py --model ft710 \
     /path/to/FT-710_DISPLAY_V0108.SFL \
     build/ft710/FT-710_DISPLAY_V0108_sd.SFL \
-    --plugin build/ft710/loader.bin
+    --loader build/ft710/loader.bin
 ```
 
 ```bash
-python tools/patch_display_ftdx10.py \
+python tools/patch_display.py --model ftdx10 \
     /path/to/FTDX10_DISPLAY_V0106.SFL \
     build/ftdx10/FTDX10_DISPLAY_V0106_sd.SFL \
     --loader build/ftdx10/loader_ftdx10.bin \
     --touch-entry 0x... --enc-entry 0x...
 ```
 
-The FTdx10 touch/encoder entries are Thumb addresses exported by the loader;
-the build script computes them with `nm`. FTDX101D takes `--loader` only.
+The touch/encoder entries are Thumb addresses exported by the loader; the build
+script computes them with `nm`. FTDX101D takes `--loader` only unless its
+touch/encoder veneers are enabled. `--loader` also accepts `--plugin` as an
+alias for older FT-710 invocations.
 
 Install the results on the SD card:
 
