@@ -16,7 +16,9 @@ the on-chip memory windows starting at `0x20000000`.
 
 | Item | Value |
 |---|---|
-| Core | Arm Cortex-A9 (ARMv7-A, Thumb-2) |
+| Exact DISPLAY SoC | Renesas **R7S721001VCBG** (RZ/A1H), 324-pin BGA (`PRBG0324GA-A`) |
+| Core | Arm Cortex-A9 (ARMv7-A, Thumb-2), up to 400 MHz |
+| On-chip RAM | 10 MB SRAM |
 | Display controller | Renesas VDC5, layered compositor |
 | Screen | 800 × 480, RGB565 |
 | Framebuffer stride | 1600 bytes (800 px × 2 bytes) |
@@ -24,10 +26,17 @@ the on-chip memory windows starting at `0x20000000`.
 | Firmware load base | `0x20100000` |
 | USB | DISPLAY USB host port (FT-710: RZ/A1H USB0) |
 
-The FT-710 is explicitly documented as RZ/A1H. The FTdx10 and FTDX101D run the
-same Cortex-A9 + VDC5 firmware environment and use the same VDC5 layer model,
-so the same description applies; the exact part marking has not been verified
-from a service manual.
+Schematic evidence:
+
+| Radio | DISPLAY SoC | Source |
+|---|---|---|
+| FT-710 | `R7S721001VCBG` | FT-710 service manual (2022), schematic page 67 |
+| FTdx10 | `R7S721001VCBG` | FTDX-10 service manual (2021), schematic page 98 |
+| FTDX101D | RZ/A1H-class, exact part not verified | no FTDX101D service schematic in this repository |
+
+The FT-710 and FTdx10 schematics confirm the same DISPLAY part. The FTDX101D
+firmware runs the same Cortex-A9 + VDC5 environment and uses the same VDC5 layer
+model, but its exact part marking has not been confirmed from a schematic here.
 
 The overlay draws through the stock VDC5 layer helpers (`fb_get_layer_addr`,
 `fb_fill_rect`, text drawing). It does not program VDC5 registers directly.
