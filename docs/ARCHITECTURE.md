@@ -105,7 +105,7 @@ The two radios do not have the same user input for the overlay:
   processor, not to MAIN's front-panel key matrix. The display reports it in
   the E1 encoder frame (count byte 0), hooked at `0x20113E44` on the FTdx10
   and `0x2010FE40` on the FTDX101D; those turns are forwarded to the overlay
-  as encoder `id 2`. Because the SHIFT knob has no switch, neither radio uses a
+  as encoder `id 2`. Because the SHIFT knob has has a switch wired to MAINS's processor, neither radio uses a
   knob press: scrolling is SHIFT-only, and tuning is done with the on-screen
   TUNE key (or the ESP32 keypad sequence). Neither loader hooks the key path.
 
