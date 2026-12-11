@@ -391,7 +391,7 @@ by others:
 - **SLTPLAN** — [`DX10_APP`](https://github.com/SLTPLAN/DX10_APP): FTdx10
   application reference.
 - **sq9pd** — [`Yaesu-FTdx10-mod`](https://github.com/sq9pd/Yaesu-FTdx10-mod):
-  FTdx10 modification reference.
+  FTdx10 modification reference and Waterfall patch sites.
 
 ## License
 
