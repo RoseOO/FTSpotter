@@ -105,6 +105,16 @@ Prebuilt build artifacts are published on GitHub Releases:
 - **`FTSpotter-ESP32-v0.1.0.bin`** - merged ESP32-S3 flash image (bootloader,
   partition table, OTA data and app) for the DevKitC-1.
 
+### Release artifact SHA-256
+
+| File | SHA-256 |
+|---|---|
+| FT-710 `PLUGIN0.BIN` (spot) | `3AE17EDBC579586B89CE4895E22981CA55A7DE98683FBFFEAC4B69BB2B8E6EBC` |
+| FT-710 `PLUGIN1.BIN` (waterfall) | `0786F331ECB93DAE3C5DF0ED716185A3EB77ECD15B7836DF325E996BE7328B6B` |
+| FTdx10 `PLUGIN0.BIN` (spot) | `B64CAFD1D647D0917A3F5C9FC743CB9A78FDBA0B8AD8E868AEA00890844B3DFF` |
+| FTdx10 `PLUGIN1.BIN` (waterfall) | `29854F0FA37132EBD36AD2BA6C8FD2D80A80E903095D35928D3A4138F1787354` |
+| ESP32 merged image | `DC1F9E47C2CE622F9627734565CC45D5C16FD4641307C3BBAF9AABA87CBF5526` |
+
 ### Install in three steps
 
 1. **Patch the DISPLAY firmware** with your own stock `.SFL` — use the
