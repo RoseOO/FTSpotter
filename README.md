@@ -144,8 +144,10 @@ download.
 | FTdx10 | V01-06 | `2040E1B6` | `53246C0F624F1E4E89A55AD53407258A264E841EDE3194B5617A24439E42D263` |
 | FTDX101D | V01-51 | `914246F8` | `30426DD2BA82620F366238A1D40B12426751E256458A44F37171D34E118B0C84` |
 
-Hashes change when a loader or hook address changes, so match them to the
-release you downloaded.
+Taken from the patch set at commit
+[`aeea53b`](https://github.com/RoseOO/FTSpotter/commit/aeea53b). Hashes change
+when a loader or hook address changes, so match them to the release/commit you
+downloaded.
 
 FTDX101D source is included, but **no FTDX101D build artifacts are published**
 in the GitHub release while that port is still simulator-only.
