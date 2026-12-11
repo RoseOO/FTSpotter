@@ -169,56 +169,55 @@ These are the literal-pool words of `itron_tget_mpf`:
 
 **[fact: literal words and the instructions that load them]**
 
-### The fixed slot overlaps allocator memory
+### Allocated block 2
 
-The loader uses one fixed 64 KiB code slot at `0x209A0000` and BSS at
-`0x209B0000`. **[fact, `radio/ftdx101d/loader.c`]**
+The loader now allocates `fsys_mpf` block 2 and keeps both the code and BSS
+inside it: **[fact, `radio/ftdx101d/loader.c`]**
 
-Unlike the FT-710, `0x209A0000` is **inside** the kernel heap, and it is not
-block-aligned. The `fsys_mpf` block boundaries in this range are:
-
-| Block | Address range |
+| Item | Address / size |
 |---|---|
-| block 1 | `0x209920C0-0x209A20BF` |
-| block 2 | `0x209A20C0-0x209B20BF` |
-| block 3 | `0x209B20C0-0x209C20BF` |
+| owned block | `0x209A20C0-0x209B20BF` (64 KiB) |
+| code | `0x209A20C0`, 32 KiB window |
+| BSS | `0x209AA0C0` (code + 0x8000), 16 KiB window |
 
-So the fixed code slot covers the last `0x20C0` bytes of block 1 **and** the
-first `0xDF40` bytes of block 2, including block 2's free-list header at
-`0x209A20C0`. The BSS slot `0x209B0000-0x209B3FFF` similarly straddles block 2
-and block 3 (`0x209B20C0` is block 3's header). **[fact: pool geometry from
-`itron_acre_mpf` and the emulator]**
+It calls `itron_tget_mpf(16, &blk, 0)` at `0x2014CF00`. A minimal SD card leaves
+block 1 at the head of the free list (block 0 is already held by the
+filesystem), so a single call returns block 1, not block 2. The loader therefore
+holds any free blocks ahead of block 2, takes block 2, then returns the held
+blocks with `itron_rel_mpf` at `0x2014C270`. If block 2 cannot be taken it
+releases everything, sets its tried flag and stays stock. It never writes an
+unowned block. **[fact for the code; emulator confirms block 2 is the block
+that ends up owned]**
 
-Consequences:
+At 12 s in the emulator the free list was `block1 -> block2 -> block3 ->
+block4` before the loader. After the loader the free list was only `block4`,
+block 2 was the plugin block, and block 3's header at `0x209B20C0` was untouched
+and still pointed at block 4. The file read took blocks 1 and 3 from the pool;
+block 2 remained owned by the plugin. **[fact, emulator]**
 
-- An allocator call **can** return a block that overlaps the fixed slot:
-  `tget_mpf(16, ...)` may return block 2 (`0x209A20C0`) or block 3
-  (`0x209B20C0`). It cannot return the exact unaligned base `0x209A0000`,
-  because that is not a block start. **[inference]**
-- A stock boot leaves those blocks free, so writing the plugin over them
-  corrupts the MPF free list (block 2's header at `0x209A20C0` is overwritten)
-  even though the plugin may still run until the next filesystem allocation.
-  **[inference from the geometry + emulator state]**
-- The port has only been validated in the simulator, not on hardware
-  (`radio/ftdx101d/README.md`). This overlap is a plausible latent corruption
-  bug and should be removed before hardware testing. **[inference]**
+The old fixed slot was unsafe: `0x209A0000` covered the last `0x20C0` bytes of
+block 1 and the first `0xDF40` bytes of block 2, including block 2's free-list
+header at `0x209A20C0`; BSS at `0x209B0000` similarly crossed block 3. That is
+fixed by owning block 2 and linking code/BSS inside it. **[fact for the old
+geometry; the fix is verified in the emulator]**
 
-**Recommendation:** use the same pattern as the FTdx10: allocate from pool 16
-with `tget_mpf(16, &blk, 0)`, require a specific free block (for example block 0
-`0x209820C0`, or block 2 if block 0 is taken), and link the plugin for that
-block. Alternatively, move both the code and BSS to a block-aligned address
-that the loader explicitly owns. Do not keep a fixed slot that crosses pool
-block boundaries. **[inference]**
+The cache maintenance is now by MVA (`mcr p15,0,addr,c7,c14,1`) over the
+plugin range, plus I-cache invalidate (`c7,c5,0`) and DSB/ISB. It does not use
+the set/way form that caused FTdx10 freezes, and it does not touch L2.
+**[fact, `loader.c`]**
 
 ## 6. Open questions
 
 - The emulator runs show the same pool addresses on all three images, but only
   FTdx10 has hardware evidence for the allocated-block loader. Whether the
-  101D hardware boot allocates exactly the same blocks is **open**; it should
-  be confirmed by a RAM dump or by the allocator return value on the radio.
-- The 101D fixed slot's practical failure mode (silent FS corruption vs
-  immediate crash) is **open**; it depends on whether the filesystem touches
-  `fsys_mpf` again after the plugin loads.
+  101D hardware boot leaves the same free-list state is **open**; the loader is
+  written to tolerate block 1 ahead of block 2, but a real RAM dump is still the
+  confirming evidence.
+- Whether the stock filesystem reuses block 2's siblings after the plugin
+  holds block 2 is **open** on hardware; the emulator free list stays sane
+  over the 26 s validation run.
+- The plugin code window is 32 KiB (free code ~2.2 KiB), so a materially larger
+  101D plugin will need a different slot or a second owned block.
 - The upstream `memory-maps.md` free-window proof exists for the FT-710 only.
   It is the basis for keeping that radio's fixed slots.
 

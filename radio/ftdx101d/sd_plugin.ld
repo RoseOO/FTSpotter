@@ -1,8 +1,8 @@
 /* SD-loaded plugin, linked for one slot.
  * Pass -Wl,--defsym,PLUGIN_BASE=... and -Wl,--defsym,BSS_BASE=... .
  *
- * Slot n: code = 0x209A0000 + n*0x10000 (64 KiB)
- *         bss  = 0x209A4000 + n*0x4000  (16 KiB)
+ * Slot n: code = 0x209A20C0 + n*0x10000 (first 32 KiB of block 2)
+ *         bss  = 0x209AA0C0 + n*0x4000  (next 16 KiB)
  */
 ENTRY(spot_plugin_init)
 SECTIONS

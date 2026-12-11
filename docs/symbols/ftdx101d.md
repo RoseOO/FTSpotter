@@ -90,23 +90,23 @@ FS id globals: `0x2080150C` (file pool) and `0x20801510` (work pool).
 | `0x209D20E8` | `FSYS Work` block 0 | 5 blocks, stride 0x1630 | [fact, emulator] |
 | `0x209D8FD8` | `FSYS Work` object | pool size `0x6EF0` | [fact, emulator] |
 
-### Warning: the fixed slot overlaps the pool
+### Owned block 2
 
-The loader uses a fixed 64 KiB code slot at `0x209A0000` and BSS at
-`0x209B0000`. **[fact] `loader.c`** Those addresses are inside the kernel heap
-and cross the `fsys_mpf` block boundaries:
+The loader allocates `fsys_mpf` block 2 from pool id 16 and keeps code and BSS
+inside it: **[fact] `loader.c`**
 
-- `0x209A0000-0x209A20BF` = tail of block 1 (`0x209920C0-0x209A20BF`)
-- `0x209A20C0-0x209B20BF` = block 2 (its header at `0x209A20C0` is overwritten)
-- `0x209B0000-0x209B3FFF` = tail of block 2 + start of block 3
+| Item | Address / size |
+|---|---|
+| `itron_tget_mpf` | `0x2014CF00` |
+| `itron_rel_mpf` | `0x2014C270` |
+| owned block | `0x209A20C0-0x209B20BF` (64 KiB) |
+| code | `0x209A20C0`, 32 KiB window |
+| BSS | `0x209AA0C0` (code + 0x8000), 16 KiB window |
 
-So `tget_mpf(16, ...)` can return block 2 (`0x209A20C0`) or block 3
-(`0x209B20C0`), which overlap the fixed slot; it cannot return the unaligned
-base `0x209A0000` itself. The fixed slot therefore corrupts the MPF free list
-even though it is not a block start. This is a latent FS-corruption risk and
-should be fixed (allocate from id 16, or move to a block-aligned owned slot)
-before hardware testing. **[inference]** Details:
-[`../RAM_ALLOCATORS.md`](../RAM_ALLOCATORS.md#5-ftdx101d-v01-51).
+The free list can start with block 1, so the loader holds the blocks ahead of
+block 2, takes block 2, then returns the held blocks. If block 2 cannot be
+taken it releases everything and stays stock; it never writes an unowned block.
+Details: [`../RAM_ALLOCATORS.md`](../RAM_ALLOCATORS.md#5-ftdx101d-v01-51).
 
 ## Tasks and context
 
@@ -125,18 +125,18 @@ assumptions has been checked on the radio.
 | Item | Address / size | Evidence |
 |---|---|---|
 | trampolines | `0x20436A30` | [fact] `profiles/ftdx101d.py` |
-| loader | `0x20436B00` (688 B build) | [fact] |
+| loader | `0x20436B00` (796 B build) | [fact] |
 | free hole end | `0x20437565` | [fact] |
 | slot mask / tried words | `0x20436A20` / `0x20436A24` | [fact] `loader.c` |
-| slot 0 code | `0x209A0000` (64 KiB) | [fact] |
-| slot 0 BSS | `0x209B0000` (16 KiB nominal; build is slightly over) | [fact] `HARDWARE.md` |
+| slot 0 code | `0x209A20C0` (32 KiB window in owned 64 KiB block 2) | [fact] |
+| slot 0 BSS | `0x209AA0C0` (16 KiB window, code + 0x8000) | [fact] |
 | `SLOT_COUNT` | 1 | [fact] `loader.c` |
 
-> The loader's cache clean still uses the set/way form
-> (`mcr p15,0,addr,c7,c14,2`). The FTdx10 notes record that the set/way form
-> caused freezes and that the by-MVA form (`c7,c14,1`) is required on hardware.
-> This is another reason the 101D port must not be treated as hardware-ready.
-> **[fact for the code, inference for the consequence]**
+> The loader's cache maintenance is now by MVA
+> (`mcr p15,0,addr,c7,c14,1`), with I-cache invalidate (`c7,c5,0`) and
+> DSB/ISB. It no longer uses the set/way form (`c7,c14,2`) that the FTdx10
+> notes identify as a freeze cause. The port is still simulator-validated
+> only, not hardware-tested. **[fact for the code]**
 
 ## What is unmapped
 

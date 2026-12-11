@@ -2,14 +2,16 @@
  * Universal SD-card plugin loader for the FTDX101D DISPLAY.
  *
  * Lives in the DISPLAY image free hole at 0x20436B00 and provides the normal
- * spot_plugin_api_t header.  On the first draw it loads up to four plugins
- * from I:\FTDX101D\PLUGINS\PLUGIN0.BIN .. PLUGIN3.BIN into separate RAM slots,
- * validates each, calls its init, and then chains draw/HID for every loaded
- * plugin.
+ * spot_plugin_api_t header.  On the first draw it loads the plugin from
+ * I:\FTDX101D\PLUGINS\PLUGIN0.BIN into the owned RAM block, validates it,
+ * calls its init, and then chains draw/HID for the plugin.
  *
- * Slot layout (free RAM below the DISPLAY kernel data):
- *   slot 0 code: 0x209A0000 (64 KiB)
- *   slot 0 bss : 0x209B0000 (64 KiB; the plugin image stays below 0x209B0000)
+ * Slot layout (a 64 KiB block owned from the stock fsys_mpf pool):
+ *   slot 0 code: 0x209A20C0 (block 2, first 32 KiB)
+ *   slot 0 bss : 0x209AA0C0 (code + 0x8000, next 16 KiB)
+ *
+ * The loader asks the NORTi MPF allocator for fsys_mpf block 2.  If block 2
+ * is not returned, it stays stock; it never writes an unowned block.
  *
  * The waterfall plugin is not mapped for the FTDX101D yet, so only slot 0 is
  * used.  Missing or invalid files are skipped; if none load, the loader
@@ -20,15 +22,17 @@
 #include "spot_plugin_api.h"
 
 #define SLOT_COUNT        1
-#define SLOT_CODE_BASE    0x209A0000u
-#define SLOT_CODE_SIZE    0x10000u
-#define SLOT_BSS_BASE     0x209B0000u
+#define SLOT_CODE_BASE    0x209A20C0u
+#define SLOT_CODE_SIZE    0x8000u
+#define SLOT_BSS_BASE     0x209AA0C0u
 #define SLOT_BSS_SIZE     0x4000u
 #define SPOT_MAGIC        0x53504F54u
 
 #define FS_FOPEN_ADDR     0x2013D80Cu
 #define FS_FREAD_ADDR     0x2013E7A8u
 #define FS_FCLOSE_ADDR    0x2013DD40u
+#define TGET_MPF_ADDR     0x2014CF00u
+#define REL_MPF_ADDR      0x2014C270u
 
 typedef int (*fs_fopen_t)(const char *path, const char *mode);
 typedef uint32_t (*fs_fread_t)(void *buf, uint32_t size, uint32_t count, int fd);
@@ -55,7 +59,7 @@ static void dcache_clean_invalidate(uint32_t addr, uint32_t len)
     uint32_t start = addr & ~31u;
     uint32_t end = (addr + len + 31u) & ~31u;
     for (; start < end; start += 32u)
-        __asm__ volatile("mcr p15, 0, %0, c7, c14, 2" :: "r"(start)
+        __asm__ volatile("mcr p15, 0, %0, c7, c14, 1" :: "r"(start)
                          : "memory");
     __asm__ volatile("dsb" ::: "memory");
 }
@@ -89,6 +93,9 @@ static int load_slot(int slot)
     if (fd <= 0)
         return 0;
 
+    /* Discard stale dirty lines before the FS fills the block, so a post-read
+     * clean cannot write them back over the loaded code. */
+    dcache_clean_invalidate(slot_base(slot), SLOT_CODE_SIZE);
     while (total < SLOT_CODE_SIZE) {
         uint32_t n = ((fs_fread_t)FS_FREAD_ADDR)(dst + total, 1, 4096, fd);
         if (n == 0)
@@ -113,9 +120,41 @@ static int load_slot(int slot)
     return 1;
 }
 
+static uint32_t acquire_block2(void)
+{
+    uint32_t held[4];
+    uint32_t blk = 0;
+    int n = 0;
+    int i;
+
+    /* Block 2 is the target.  The free list may still start with block 1
+     * (observed on a minimal SD card), so hold the blocks ahead of it, take
+     * block 2, and then return the held blocks.  If block 2 cannot be taken,
+     * release everything and stay stock; no unowned block is ever written. */
+    for (i = 0; i < 4; i++) {
+        if (((int (*)(int, uint32_t *, int))TGET_MPF_ADDR)(16, &blk, 0) != 0)
+            break;
+        if (blk == SLOT_CODE_BASE) {
+            while (n)
+                ((int (*)(int, uint32_t))REL_MPF_ADDR)(16, held[--n]);
+            return blk;
+        }
+        held[n++] = blk;
+    }
+    while (n)
+        ((int (*)(int, uint32_t))REL_MPF_ADDR)(16, held[--n]);
+    return 0;
+}
+
 static void load_all(void)
 {
     uint32_t mask = 0;
+    uint32_t blk = acquire_block2();
+    if (!blk) {
+        s_mask = 0;
+        s_tried = 1;
+        return;         /* block 2 not available: stay stock */
+    }
     for (int i = 0; i < SLOT_COUNT; i++) {
         if (load_slot(i))
             mask |= 1u << i;

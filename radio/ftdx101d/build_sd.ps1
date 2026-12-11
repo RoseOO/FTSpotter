@@ -36,8 +36,8 @@ if ($LASTEXITCODE -ne 0) { throw "loader build failed" }
 if ($LASTEXITCODE -ne 0) { throw "loader objcopy failed" }
 
 function Build-Plugin([int]$Index, [string]$ApiAsm, [string[]]$Sources) {
-    $base = 0x209A0000
-    $bss = 0x209B0000
+    $base = 0x209A20C0
+    $bss = 0x209AA0C0
     $elf = Join-Path $OutDir "plugin${Index}_ftdx101d.elf"
     $bin = Join-Path $OutDir "PLUGIN$Index.BIN"
     $src = $Sources | ForEach-Object { Join-Path $PSScriptRoot $_ }

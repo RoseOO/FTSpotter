@@ -19,13 +19,17 @@ The shared overlay core is in `../common/` (see `../common/README.md`).
 
 | Item | Address |
 |---|---|
-| loader | `0x20436B00` (688 bytes) |
+| loader | `0x20436B00` (796 bytes) |
 | first trampoline | `0x20436A30` |
-| plugin slot 0 code | `0x209A0000` |
-| plugin slot 0 BSS | `0x209B0000` |
+| owned MPF block (pool id 16) | `0x209A20C0-0x209B20BF` |
+| plugin slot 0 code | `0x209A20C0` (32 KiB window) |
+| plugin slot 0 BSS | `0x209AA0C0` (code + 0x8000) |
 
-The loader links one plugin from `I:\FTDX101D\PLUGINS\PLUGIN0.BIN`.
-Current patched SFL tag CRC: `914246F8`.
+The loader asks `itron_tget_mpf(16, &blk, 0)` for `fsys_mpf` block 2. It holds
+any free blocks ahead of block 2, takes block 2, then returns the held blocks.
+If block 2 cannot be taken it stays stock. The plugin links one file from
+`I:\FTDX101D\PLUGINS\PLUGIN0.BIN`.
+Current patched SFL tag CRC: `D7FB4902`.
 
 ## Hooks
 
@@ -77,11 +81,15 @@ or the ESP32 keypad sequence. There is no local key hook.
 
 Validated on the FTDX101D simulator fork:
 
-- plugin loads at `0x209A0000` with the expected magic;
-- injected spots draw and the list opens/closes with **zero changed pixels in
-  the VFO band** after close (only the overlay itself differs);
+- the loader owns `fsys_mpf` block 2 (`0x209A20C0`); block 3's header is not overwritten;
+- plugin loads at `0x209A20C0` with the expected magic and in-range entries;
+- injected spots draw and the list opens/closes without a crash;
 - SHIFT 3 steps moves the list selection;
-- no crash while running.
+- no crash over a 26 s run that includes a spot injection and list open/close.
+
+A previous simulator run measured **zero changed pixels in the VFO band** after
+close (only the overlay itself differs); that measurement was not repeated in
+the allocator-validation run.
 
 Remaining gaps: hardware validation, keypad-open confirmation, watermark
 plugin (no verified 1:1/SCROLL mapping for V01-51), and no local key hook.

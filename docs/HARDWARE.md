@@ -73,14 +73,13 @@ kernel heap at `0x20980000`.
 |---|---|---|---|---|---|
 | FT-710 V01-08 | `0x20151AA4` | `0x20150C70` | `0x208DBF24` | 16 / `0x209820C0` + n×0x10000 | fixed `0x20920000` slots (outside the heap) |
 | FTdx10 V01-06 | `0x20150980` | `0x2014FCF0` | `0x20946EE4` | 16 / `0x209820C0` + n×0x10000 | allocate block 0 from id 16 |
-| FTDX101D V01-51 | `0x2014CF00` | `0x2014C270` | `0x204EAF60` | 16 / `0x209820C0` + n×0x10000 | fixed `0x209A0000` (overlaps id 16 blocks) |
+| FTDX101D V01-51 | `0x2014CF00` | `0x2014C270` | `0x204EAF60` | 16 / `0x209820C0` + n×0x10000 | allocate block 2 (`0x209A20C0`) from id 16 |
 
 The FT-710's fixed plugin window is **below** the kernel heap base and is
 verified untouched by a stock boot, so no allocator call can return it; fixed
-is the right choice there. The FTDX101D's fixed slot is **inside** the heap and
-crosses `fsys_mpf` block boundaries, so it can collide with an allocated block;
-that port is simulator-only and needs the allocator (or a block-aligned slot)
-before hardware use.
+is the right choice there. The FTDX101D now owns `fsys_mpf` block 2
+(`0x209A20C0`) the same way the FTdx10 owns block 0; code and BSS stay inside
+that 64 KiB block, and the loader stays stock if block 2 cannot be obtained.
 
 Full addresses, object layout, pool geometry and evidence:
 [`RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md).
@@ -103,7 +102,7 @@ optional touch/encoder/key/menu/LED/waterfall veneers.
 |---|---|---|---|---|---|---|---|
 | FT-710 | V01-08 | 3,325,520 B | 3,324,944 B | 2,864 B | 1,244 B | 3 × 32 B | ~1,524 B |
 | FTdx10 | V01-06 | 3,374,108 B | 3,373,532 B | 1,072 B | 836 B | 2 × 48 B | ~140 B |
-| FTDX101D | V01-51 | 3,398,760 B | 3,398,184 B | 2,869 B | 688 B | 2 × 48 B | ~2,085 B |
+| FTDX101D | V01-51 | 3,398,760 B | 3,398,184 B | 2,869 B | 796 B | 2 × 48 B | ~1,977 B |
 
 Hole address ranges:
 
@@ -163,24 +162,27 @@ Current build:
 
 ### FTDX101D
 
+The loader allocates the stock `fsys_mpf` block 2 from MPF pool id 16 and keeps
+the plugin inside it:
+
 | Item | Size / address |
 |---|---|
-| Plugin code slot | 1 × 64 KiB at `0x209A0000` |
-| Plugin BSS | 16 KiB at `0x209B0000` |
-| Total reserved | 80 KiB |
+| Owned MPF block | 1 × 64 KiB at `0x209A20C0-0x209B20BF` |
+| Plugin code slot | 32 KiB at `0x209A20C0` |
+| Plugin BSS | 16 KiB at `0x209AA0C0` (code + 0x8000) |
+| Total owned | 64 KiB |
 
-> **Risk (inference):** `0x209A0000`/`0x209B0000` are inside the kernel heap
-> and cross the stock `fsys_mpf` 64 KiB block boundaries
-> (`0x209A20C0`, `0x209B20C0`). See
-> [`RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md#5-ftdx101d-v01-51). This port has
-> only been validated in the simulator, not on hardware.
+The loader holds any free blocks ahead of block 2, takes block 2, then returns
+the held blocks. If block 2 cannot be taken it releases everything, sets its
+tried flag and stays stock. See
+[`RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md#5-ftdx101d-v01-51).
 
 Current build:
 
 - `PLUGIN0`: 30,555 B code / 16,569 B BSS
-- Free code: about 34 KiB
-- BSS is 185 B over the nominal 16 KiB slot; it currently fits the surrounding
-  gap, but it is the tightest memory budget of the three radios. The loader
+- Free code space: about 2.2 KiB (32 KiB code slot)
+- BSS is 185 B over the nominal 16 KiB layout, but still inside the owned
+  64 KiB block; code and BSS stay within `0x209A20C0-0x209B20BF`. The loader
   only loads one plugin (`SLOT_COUNT 1`).
 
 ## Spot capacity

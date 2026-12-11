@@ -80,11 +80,10 @@ Context matters on the FTdx10:
 | touch | `0x201020E8` | list/soft-key taps |
 | encoder | E1 call site `0x2010FE40` | SHIFT rotation only; no push button |
 
-The loader is at `0x20436B00`, trampolines at `0x20436A30`. The plugin slot is
-`0x209A0000` with BSS at `0x209B0000`; the loader chains one plugin. Those
-addresses are inside the kernel heap and cross the stock `fsys_mpf` block
-boundaries; see [`RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md#5-ftdx101d-v01-51)
-before trusting this port on hardware.
+The loader is at `0x20436B00`, trampolines at `0x20436A30`. The loader owns
+`fsys_mpf` block 2 (`0x209A20C0`) and chains one plugin. Code is linked at
+`0x209A20C0` with BSS at `0x209AA0C0` (code + 0x8000), both inside that 64 KiB
+block. See [`RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md#5-ftdx101d-v01-51).
 
 The list is drawn on VDC5 layer 5. The stock VFO/meter layers are hidden while
 the list is open and restarted on close, so no framebuffer snapshot is needed.
@@ -180,12 +179,35 @@ The VFO snapshot/restore feature also uses this pool: it allocates four more
 If they are unavailable, the feature disables itself and the rest of the
 overlay still works.
 
+### FTDX101D RAM allocation
+
+The FTDX101D follows the FTdx10 model:
+
+```c
+tget_mpf(16, &blk, 0);      /* 0x2014CF00 */
+```
+
+- MPF pool id **16**, `fsys_mpf`, control block `0x209D20C0`.
+- The target block is **block 2**, `0x209A20C0-0x209B20BF`.
+- The free list can start with block 1 (block 0 is already held by the
+  filesystem). The loader holds the blocks ahead of block 2, takes block 2,
+  then returns the held blocks with `rel_mpf` (`0x2014C270`). If block 2
+  cannot be taken it releases everything and stays stock.
+- Plugin code is a 32 KiB window at `0x209A20C0`; BSS is `0x209AA0C0`
+  (+0x8000), and both stay inside the owned 64 KiB block.
+- The cache operation is by MVA (`mcr p15,0,addr,c7,c14,1`), plus I-cache
+  invalidate and DSB/ISB. No set/way operations, no L2.
+
+The FTDX101D port is still simulator-validated only; see
+`radio/ftdx101d/README.md`.
+
 ## Plugin lifecycle
 
 ```text
 stock boot
   -> loader trampoline installed in the image
   -> main screen up + valid VFO + ~10 s
+  -> allocate the plugin MPF block (FTdx10 block 0, FTDX101D block 2)
   -> fopen/fread PLUGIN0.BIN
   -> validate magic + entry points
   -> cache clean/invalidate
