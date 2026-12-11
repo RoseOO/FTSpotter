@@ -198,6 +198,8 @@ build tools here patch it locally.
   bridge and waterfall modifications do.
 - [`docs/SETTINGS.md`](docs/SETTINGS.md) - every on-radio and web UI option,
   with values, defaults and meaning.
+- [`docs/HARDWARE.md`](docs/HARDWARE.md) - DISPLAY processor/RTOS specs, firmware
+  hole sizes, free plugin memory and spot capacity.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) - hooks, SD plugin loading,
   RAM allocations and scroll input per radio.
 - [`docs/HID_PROTOCOL.md`](docs/HID_PROTOCOL.md) - complete USB HID report
