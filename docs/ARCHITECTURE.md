@@ -81,7 +81,10 @@ Context matters on the FTdx10:
 | encoder | E1 call site `0x2010FE40` | SHIFT rotation only; no push button |
 
 The loader is at `0x20436B00`, trampolines at `0x20436A30`. The plugin slot is
-`0x209A0000` with BSS at `0x209B0000`; the loader chains one plugin.
+`0x209A0000` with BSS at `0x209B0000`; the loader chains one plugin. Those
+addresses are inside the kernel heap and cross the stock `fsys_mpf` block
+boundaries; see [`RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md#5-ftdx101d-v01-51)
+before trusting this port on hardware.
 
 The list is drawn on VDC5 layer 5. The stock VFO/meter layers are hidden while
 the list is open and restarted on close, so no framebuffer snapshot is needed.

@@ -202,6 +202,10 @@ build tools here patch it locally.
   hole sizes, free plugin memory and spot capacity.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) - hooks, SD plugin loading,
   RAM allocations and scroll input per radio.
+- [`docs/RAM_ALLOCATORS.md`](docs/RAM_ALLOCATORS.md) - NORTi MPF addresses,
+  pool geometry and the fixed-vs-allocated loader choices.
+- [`docs/symbols/`](docs/symbols/README.md) - named DISPLAY addresses per
+  radio, plus the full FT-710 symbol export.
 - [`docs/HID_PROTOCOL.md`](docs/HID_PROTOCOL.md) - complete USB HID report
   contract between the ESP32 and the DISPLAY plugin.
 - [`docs/REFERENCES.md`](docs/REFERENCES.md) - external and in-repo references.

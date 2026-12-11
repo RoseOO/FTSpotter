@@ -62,6 +62,29 @@ Observed task context on the DISPLAY:
 - the touch path runs at pointer/ISR level with a very small stack (256 B on the
   FTdx10), so it must never make filesystem, RTOS or USB control calls.
 
+## DISPLAY RAM allocators
+
+The DISPLAY kernel is NORTi µITRON 4.0. Fixed-size blocks come from the
+`tget_mpf` / `rel_mpf` service calls. The stock filesystem creates two MPF
+pools at boot (`fsys_mpf` 5 × 64 KiB and `FSYS Work` 5 × 0x1630 B) from the
+kernel heap at `0x20980000`.
+
+| Radio | `itron_tget_mpf` | `itron_rel_mpf` | MPF table | `fsys_mpf` id / blocks | Loader choice |
+|---|---|---|---|---|---|
+| FT-710 V01-08 | `0x20151AA4` | `0x20150C70` | `0x208DBF24` | 16 / `0x209820C0` + n×0x10000 | fixed `0x20920000` slots (outside the heap) |
+| FTdx10 V01-06 | `0x20150980` | `0x2014FCF0` | `0x20946EE4` | 16 / `0x209820C0` + n×0x10000 | allocate block 0 from id 16 |
+| FTDX101D V01-51 | `0x2014CF00` | `0x2014C270` | `0x204EAF60` | 16 / `0x209820C0` + n×0x10000 | fixed `0x209A0000` (overlaps id 16 blocks) |
+
+The FT-710's fixed plugin window is **below** the kernel heap base and is
+verified untouched by a stock boot, so no allocator call can return it; fixed
+is the right choice there. The FTDX101D's fixed slot is **inside** the heap and
+crosses `fsys_mpf` block boundaries, so it can collide with an allocated block;
+that port is simulator-only and needs the allocator (or a block-aligned slot)
+before hardware use.
+
+Full addresses, object layout, pool geometry and evidence:
+[`RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md).
+
 Other processors in the radio (for context, not used by this overlay):
 
 - **FT-710 MAIN**: Renesas RX651, bare-metal super-loop, no RTOS.
@@ -145,6 +168,12 @@ Current build:
 | Plugin code slot | 1 × 64 KiB at `0x209A0000` |
 | Plugin BSS | 16 KiB at `0x209B0000` |
 | Total reserved | 80 KiB |
+
+> **Risk (inference):** `0x209A0000`/`0x209B0000` are inside the kernel heap
+> and cross the stock `fsys_mpf` 64 KiB block boundaries
+> (`0x209A20C0`, `0x209B20C0`). See
+> [`RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md#5-ftdx101d-v01-51). This port has
+> only been validated in the simulator, not on hardware.
 
 Current build:
 

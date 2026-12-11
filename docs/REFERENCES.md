@@ -7,6 +7,10 @@ original private workspace are intentionally not included.
 
 - [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) — loader/hook design, SD loading,
   RAM maps, scroll inputs.
+- [`docs/RAM_ALLOCATORS.md`](RAM_ALLOCATORS.md) — NORTi MPF addresses and pool
+  geometry for all three DISPLAY images.
+- [`docs/symbols/`](symbols/README.md) — named DISPLAY addresses and the full
+  FT-710 symbol export.
 - [`docs/HID_PROTOCOL.md`](HID_PROTOCOL.md) — full USB HID report contract.
 - [`radio/common/README.md`](../radio/common/README.md) — what the shared core
   uses and where.
