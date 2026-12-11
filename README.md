@@ -111,6 +111,11 @@ button). The SPOTS soft key always works regardless.
 
 **FTDX101D and FTDX101MP share the same firmware.** The DISPLAY image and `--model ftdx101d` apply to both models. The port is unfinished and not offered in the web patcher yet; do not flash a real radio.
 
+**FTX-1 is not supported.** Its field-head USB-C port is a device port
+(charging plus virtual COM/audio to a computer), not a USB host, so the ESP32
+HID mouse/link cannot enumerate. FTSpotter will not support the FTX-1 with this
+transport.
+
 ## Releases
 
 Prebuilt build artifacts are published on GitHub Releases:

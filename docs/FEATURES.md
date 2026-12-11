@@ -107,6 +107,8 @@ radio to stock behaviour.
 
 ## Limitations
 
+- FTX-1 is not supported: its USB port is device-only, so the ESP32 HID link
+  cannot enumerate.
 - FTDX101D is simulator-only for now.
 - No FTDX101D waterfall plugin.
 - The web UI and HID link require the ESP32-S3 native USB port; the UART port is

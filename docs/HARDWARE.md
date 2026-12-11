@@ -187,6 +187,14 @@ Current build:
   64 KiB block; code and BSS stay within `0x209A20C0-0x209B20BF`. The loader
   only loads one plugin (`SLOT_COUNT 1`).
 
+## Unsupported: FTX-1
+
+The FTX-1 is not supported. Its field-head USB-C jack is a **device port**
+(battery charging and CAT/audio/transmit control to a computer through Yaesu's
+virtual COM port), not a USB host. It cannot enumerate the ESP32 HID mouse, and
+the DISPLAY firmware has no USB-host path for the overlay. A future FTX-1
+version would need a different data transport.
+
 ## Spot capacity
 
 The ESP32 and the radio have separate spot stores with different limits.
