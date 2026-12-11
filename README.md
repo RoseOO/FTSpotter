@@ -194,6 +194,10 @@ build tools here patch it locally.
 
 ## Documentation
 
+- [`docs/FEATURES.md`](docs/FEATURES.md) - everything the overlay, list, ESP32
+  bridge and waterfall modifications do.
+- [`docs/SETTINGS.md`](docs/SETTINGS.md) - every on-radio and web UI option,
+  with values, defaults and meaning.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) - hooks, SD plugin loading,
   RAM allocations and scroll input per radio.
 - [`docs/HID_PROTOCOL.md`](docs/HID_PROTOCOL.md) - complete USB HID report
