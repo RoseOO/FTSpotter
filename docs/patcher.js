@@ -86,6 +86,7 @@
     sel.value = "";
     for (const id of Object.keys(window.FTS_PATCHES)) {
       const p = window.FTS_PATCHES[id];
+      if (p.hidden) continue;
       const o = document.createElement("option");
       o.value = id;
       o.textContent = p.name + " (DISPLAY " + p.display + ")";

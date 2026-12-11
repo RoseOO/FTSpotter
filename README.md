@@ -24,8 +24,8 @@ on-screen spot list and tuning controls.*
 
 Browser-based helpers:
 
-- **DISPLAY firmware patcher** - choose FT-710, FTdx10 or FTDX101D, load your
-  own stock `.SFL`, download the patched image.
+- **DISPLAY firmware patcher** - choose FT-710 or FTdx10, load your own stock
+  `.SFL`, download the patched image.
 - **ESP32 web flasher** - install the merged ESP32-S3 image over Web Serial.
 
 **[Open the web patcher / ESP32 flasher →](https://roseoo.github.io/FTSpotter/)**
@@ -87,7 +87,6 @@ work on each radio and how the SD-card plugins are loaded and allocated in RAM.
 
 - **FT-710** - DISPLAY plugin (SD-card plugin loader)
 - **FTdx10** - DISPLAY plugin (SD-card plugin loader)
-- **FTDX101D** - simulator-validated; not yet hardware-tested (see warning)
 
 The FTdx10 implementation is newer and has had less field time.
 
@@ -95,7 +94,8 @@ On the FT-710, the **ZIN/SPOT** button can optionally be mapped to open and
 close the spots menu (enable the spot key in the ESP32 settings and learn the
 button). The SPOTS soft key always works regardless.
 
-**FTdx101D is unfinished do not flash it to a real radio**
+**FTDX101D is unfinished and not offered in the web patcher yet. Do not flash
+it to a real radio.**
 
 ## Releases
 
