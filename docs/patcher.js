@@ -104,8 +104,24 @@
       html += "</table><div>Other versions are not supported.</div>";
       el.innerHTML = html;
     }
+    function showPlugins() {
+      const p = selected();
+      const id = p ? $("radio").value : "";
+      const hint = $("plugin-hint");
+      let shown = 0;
+      for (const li of document.querySelectorAll("#plugin-list li")) {
+        const show = !id || li.dataset.radio === id;
+        li.hidden = !show;
+        if (show) shown++;
+      }
+      hint.textContent = id && shown
+        ? "Showing the plugin build for the selected radio: " + p.name + "."
+        : "";
+    }
     sel.addEventListener("change", showFirmware);
+    sel.addEventListener("change", showPlugins);
     showFirmware();
+    showPlugins();
 
     $("patch").addEventListener("click", async () => {
       const p = selected();
