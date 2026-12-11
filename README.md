@@ -25,6 +25,16 @@ on-screen spot list and tuning controls.*
 *The DX SPOTS list: current band/all bands, cluster/POTA/BOTA/DXHeat filters,
 callsign, frequency, age, spotter, reference, source and tuning controls.*
 
+![FTSpotter settings page on the radio](docs/images/ftspotter-settings.jpg)
+
+*The on-radio settings page: display, bar colours, labels, waterfall 1:1 and
+scroll, band plan, sources and VFO LEDs.*
+
+![FTSpotter ESP32 web UI status page](docs/images/ftspotter-web-ui.png)
+
+*The ESP32 web UI: link status, spots, DISPLAY view heartbeat, heap/uptime and
+tune state.*
+
 ## Online tools
 
 Browser-based helpers:
