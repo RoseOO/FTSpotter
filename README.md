@@ -39,13 +39,18 @@ The reference build uses an **ESP32-S3-DevKitC-1**. It has two USB ports:
 - **USB** (native USB, the port labelled `USB`) — connect this one to the
   **USB port on the radio**. This is the HID link that carries spots, view
   state and tuning commands.
-- **UART/COM** (the other port, via the USB-to-serial bridge) — use this one
+- **UART/COM** (the other port, via the USB-to-serial bridge) - use this one
   for flashing and serial logs.
+
+Flash the ESP32 with **only the computer connected**. Do not have it connected
+to the radio at the same time. After flashing and Wi-Fi setup are finished,
+disconnect the computer and connect the USB-C port labelled **USB** to the
+radio.
 
 Do not swap them: the radio only enumerates the ESP32 when it is plugged into
 the native `USB` port. If the ESP32 joins Wi-Fi but the radio shows no spots
 and `/api/status` shows no view replies, it is almost certainly in the
-UART/COM port — move it to `USB`.
+UART/COM port - move it to `USB`.
 
 Here is a nice case I have printed as well for the ESP32 to save you searching
 https://www.crealitycloud.com/model-detail/esp32-s3-devkitc-1-dual-usb-c-snap-fit-case-no-pins
@@ -59,11 +64,21 @@ The ESP32 is 2.4 GHz only. On first boot it starts a setup access point:
 - Password: `yaesuspots`
 - Web UI: <http://192.168.4.1/>
 
-Open the web UI, go to **Wi-Fi**, scan for your network, enter the password and
-save. The ESP32 stores up to eight networks and reconnects automatically on
-boot. Once it has joined your network, the same UI is reachable at the address
-shown on the status page (use your router's DHCP list if you do not know it).
-The access point stays available as a fallback.
+After flashing:
+
+1. Connect your phone or computer to the `YAESU-SPOTS` access point (password
+   `yaesuspots`).
+2. Open <http://192.168.4.1/>.
+3. Go to **Wi-Fi**, press **Scan**, choose your own **2.4 GHz** network, enter
+   the password and save.
+4. Go to the **Cluster** page and set your **callsign**. Telnet cluster logins
+   will not work until it is set, and spots will not identify you correctly.
+5. Disconnect from the ESP32 and connect its **USB** port to the radio.
+
+The ESP32 stores up to eight networks and reconnects automatically on boot.
+Once it has joined your network, the same UI is reachable at the address shown
+on the status page (use your router's DHCP list if you do not know it). The
+access point stays available as a fallback.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for how the DISPLAY hooks
 work on each radio and how the SD-card plugins are loaded and allocated in RAM.
