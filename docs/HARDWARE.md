@@ -32,11 +32,10 @@ Schematic evidence:
 |---|---|---|
 | FT-710 | `R7S721001VCBG` | FT-710 service manual (2022), schematic page 67 |
 | FTdx10 | `R7S721001VCBG` | FTDX-10 service manual (2021), schematic page 98 |
-| FTDX101D | RZ/A1H-class, exact part not verified | no FTDX101D service schematic in this repository |
+| FTDX101D | `R7S721001VCBG` | FTDX-101D/MP service manual (2020), schematic page 166 |
 
-The FT-710 and FTdx10 schematics confirm the same DISPLAY part. The FTDX101D
-firmware runs the same Cortex-A9 + VDC5 environment and uses the same VDC5 layer
-model, but its exact part marking has not been confirmed from a schematic here.
+All three radios use the same DISPLAY SoC (`R7S721001VCBG`) and the same
+Cortex-A9 + VDC5 environment.
 
 The overlay draws through the stock VDC5 layer helpers (`fb_get_layer_addr`,
 `fb_fill_rect`, text drawing). It does not program VDC5 registers directly.
