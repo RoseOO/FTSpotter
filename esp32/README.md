@@ -10,6 +10,8 @@ HID device to the radio: a composite mouse plus the vendor reports described in
 - **ESP32-S3-DevKitC-1**, 8 MB flash or larger recommended.
 - Connect the port labelled **USB** (native USB) to the **USB port on the
   radio**. Use the other port (UART/COM) for flashing and serial logs.
+- Flash with **only the computer connected**; do not have the radio connected
+  at the same time. Move the USB cable to the radio after flashing/setup.
 - 2.4 GHz Wi-Fi only.
 
 ## Layout
@@ -54,9 +56,11 @@ dependency.
    - password `yaesuspots`
    - UI at <http://192.168.4.1/>
 2. Open **Wi-Fi**, scan, enter the network password and save.
-3. Up to eight networks are stored; the strongest saved network is used on
+3. Open **Cluster** and set your **callsign**. Telnet cluster logins will not
+   work until it is set.
+4. Up to eight networks are stored; the strongest saved network is used on
    boot. The AP remains available as a fallback.
-4. Once joined, the web UI is reachable on the DHCP address (or use the
+5. Once joined, the web UI is reachable on the DHCP address (or use the
    router's client list).
 
 ## Web UI
