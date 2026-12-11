@@ -114,12 +114,18 @@ supported stock firmware versions are listed there.</p>
     <button slot="activate" type="button">Install FTSpotter ESP32 firmware</button>
   </esp-web-install-button>
 
-  <p class="small" style="margin-top:1rem"><strong>After flashing:</strong>
-  connect to the Wi-Fi access point <code>YAESU-SPOTS</code> (password
-  <code>yaesuspots</code>) and open <a href="http://192.168.4.1/">http://192.168.4.1/</a>.
-  Set your own Wi-Fi network on the Wi-Fi page, and set your <strong>callsign
-  on the Cluster page</strong> — spots will not identify you correctly until
-  that is done.</p>
+  <p class="small" style="margin-top:1rem"><strong>After flashing:</strong></p>
+  <ol class="small">
+    <li>Connect your phone or computer to the Wi-Fi access point
+        <code>YAESU-SPOTS</code> (password <code>yaesuspots</code>).</li>
+    <li>Open <a href="http://192.168.4.1/">http://192.168.4.1/</a> in a browser.</li>
+    <li>Go to the <strong>Wi-Fi</strong> page, press <strong>Scan</strong>,
+        choose your own <strong>2.4 GHz</strong> network, enter the password and
+        save. The ESP32 reconnects automatically from then on.</li>
+    <li>Go to the <strong>Cluster</strong> page and set your
+        <strong>callsign</strong> — spots will not identify you correctly until
+        that is done.</li>
+  </ol>
 
   <p class="small">When setup is done, unplug the COM/UART cable and connect
   the ESP32's USB-C port labelled <strong>USB</strong> to the <strong>USB port
