@@ -20,6 +20,11 @@ An ESP32 acts as the USB HID link between the radio and the cluster.
 *FTSpotter in use: cluster spots drawn on the radio's own scope, with the
 on-screen spot list and tuning controls.*
 
+![FTSpotter DX SPOTS list on an FT-710](docs/images/ftspotter-spot-list.jpg)
+
+*The DX SPOTS list: current band/all bands, cluster/POTA/BOTA/DXHeat filters,
+callsign, frequency, age, spotter, reference, source and tuning controls.*
+
 ## Online tools
 
 Browser-based helpers:
