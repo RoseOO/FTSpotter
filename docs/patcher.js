@@ -96,10 +96,12 @@
       const p = selected();
       const el = $("firmware");
       if (!p || !p.modules) { el.textContent = ""; return; }
-      el.textContent =
-        "Before you continue, make sure your radio is running exactly: " +
-        p.modules.map((m) => m[0] + " " + m[1]).join("  ·  ") +
-        ". Other versions are not supported.";
+      let html = "<div>Before you continue, make sure your radio is running " +
+                 "exactly these stock versions:</div><table class=\"fwtab\">";
+      for (const m of p.modules)
+        html += "<tr><td>" + m[0] + "</td><td>" + m[1] + "</td></tr>";
+      html += "</table><div>Other versions are not supported.</div>";
+      el.innerHTML = html;
     }
     sel.addEventListener("change", showFirmware);
     showFirmware();
