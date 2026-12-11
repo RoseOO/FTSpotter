@@ -69,7 +69,7 @@ RADIOS = [
     },
     {
         "id": "ftdx101d",
-        "name": "FTDX101D (experimental)",
+        "name": "FTDX101D / FTDX101MP (experimental)",
         "display": "V01-51",
         "hidden": True,
         "module": "ftdx101d",

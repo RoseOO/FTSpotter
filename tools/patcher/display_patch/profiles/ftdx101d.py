@@ -1,4 +1,6 @@
-"""FTDX101D DISPLAY V01-51 profile.
+"""FTDX101D / FTDX101MP DISPLAY V01-51 profile.
+
+The FTDX101D and FTDX101MP share the same firmware; this profile covers both.
 
 Same draw/HID layout as the FTdx10 but with the FTDX101D hook sites and free
 hole, plus the two fixed loader state words read by the PLUGINS tab.
@@ -12,7 +14,7 @@ from ..model import Profile, align4
 
 class Ftdx101dProfile(Profile):
     model = "ftdx101d"
-    display_name = "FTDX101D"
+    display_name = "FTDX101D / FTDX101MP"
     display_version = "V01-51"
     record_type = "PC"
     stock_name = "FTDX101_DISPLAY_V0151.SFL"

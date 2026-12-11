@@ -71,7 +71,9 @@ Context matters on the FTdx10:
 - **touch** runs in an interrupt/256-byte task context. It must never call
   `svc`, the filesystem, or anything blocking. It only records state.
 
-### FTDX101D (DISPLAY V01-51)
+### FTDX101D / FTDX101MP (DISPLAY V01-51)
+
+The FTDX101D and FTDX101MP share the same firmware; these addresses apply to both.
 
 | Hook | Stock site | Purpose |
 |---|---|---|

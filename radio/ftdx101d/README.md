@@ -1,6 +1,6 @@
-# FTDX101D (DISPLAY V01-51)
+# FTDX101D / FTDX101MP (DISPLAY V01-51)
 
-Model glue for the FTDX101D DISPLAY. The port is **simulator-validated but has
+The FTDX101D and FTDX101MP use the same firmware and the same DISPLAY addresses. Model glue for both. The port is **simulator-validated but has
 not been tested on hardware** — do not flash a real radio until that changes.
 
 Build with `radio/ftdx101d/build_sd.ps1`; output goes to `build/ftdx101d/`.

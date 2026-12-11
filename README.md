@@ -109,8 +109,7 @@ On the FT-710, the **ZIN/SPOT** button can optionally be mapped to open and
 close the spots menu (enable the spot key in the ESP32 settings and learn the
 button). The SPOTS soft key always works regardless.
 
-**FTDX101D is unfinished and not offered in the web patcher yet. Do not flash
-it to a real radio.**
+**FTDX101D and FTDX101MP share the same firmware.** The DISPLAY image and `--model ftdx101d` apply to both models. The port is unfinished and not offered in the web patcher yet; do not flash a real radio.
 
 ## Releases
 
@@ -167,7 +166,7 @@ download.
 |---|---|---|---|
 | FT-710 | V01-08 | `4B313D58` | `C96EFB5648AB82072F91ECF0BC8A2A36198751315ADC0F2092FF6C20C742BD50` |
 | FTdx10 | V01-06 | `2040E1B6` | `53246C0F624F1E4E89A55AD53407258A264E841EDE3194B5617A24439E42D263` |
-| FTDX101D | V01-51 | `D7FB4902` | `C2AB655D0E9F21881A3B53E3515FFDCEB63A8581BBEA7266E36824087124089F` |
+| FTDX101D / FTDX101MP | V01-51 | `D7FB4902` | `C2AB655D0E9F21881A3B53E3515FFDCEB63A8581BBEA7266E36824087124089F` |
 
 Taken from the patch set at commit
 [`aeea53b`](https://github.com/RoseOO/FTSpotter/commit/aeea53b). Hashes change
@@ -257,7 +256,7 @@ original DISPLAY firmware from Yaesu yourself and point the build at it:
 |---|---|---|
 | FTdx10 | `FTDX10_DISPLAY_V0106.SFL` | `FTDX10_STOCK` |
 | FT-710 | `FT-710_DISPLAY_V0108.SFL` | `FT710_STOCK` |
-| FTDX101D | `FTDX101_DISPLAY_V0151.SFL` | `FTDX101D_STOCK` |
+| FTDX101D / FTDX101MP | `FTDX101_DISPLAY_V0151.SFL` | `FTDX101D_STOCK` |
 
 Alternatively put the `.SFL` in `firmware\` at the repository root. The build
 patches your local copy.
@@ -279,11 +278,11 @@ FTSpotter; the rest must already be on these versions.
 | FT-710 | DISPLAY | V01-08 |
 | FT-710 | IFDSP | V01-01 |
 | FT-710 | SDR | V01-04 |
-| FTDX101D | MAIN | V01-28 |
-| FTDX101D | DISPLAY | V01-51 |
-| FTDX101D | IFDSP | V01-20 |
-| FTDX101D | SDR | V02-08 |
-| FTDX101D | AFDSP | V01-00 |
+| FTDX101D / FTDX101MP | MAIN | V01-28 |
+| FTDX101D / FTDX101MP | DISPLAY | V01-51 |
+| FTDX101D / FTDX101MP | IFDSP | V01-20 |
+| FTDX101D / FTDX101MP | SDR | V02-08 |
+| FTDX101D / FTDX101MP | AFDSP | V01-00 |
 
 These are the **only supported versions**. The patcher checks the DISPLAY
 version and will refuse anything else. Do not install the patched image on a
@@ -316,7 +315,7 @@ run:
 |---|---|---|
 | FT-710 | `tools\patcher\patch_display.py --model ft710` | `FT-710_DISPLAY_V0108.SFL` |
 | FTdx10 | `tools\patcher\patch_display.py --model ftdx10` | `FTDX10_DISPLAY_V0106.SFL` |
-| FTDX101D | `tools\patcher\patch_display.py --model ftdx101d` | `FTDX101_DISPLAY_V0151.SFL` |
+| FTDX101D / FTDX101MP | `tools\patcher\patch_display.py --model ftdx101d` | `FTDX101_DISPLAY_V0151.SFL` |
 
 Per-radio settings live in `tools\patcher\display_patch\profiles\`; the SFL codec,
 ARM helpers and patch pipeline are shared.

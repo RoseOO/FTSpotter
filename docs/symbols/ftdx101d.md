@@ -1,4 +1,6 @@
-# FTDX101D DISPLAY V01-51 symbols
+# FTDX101D / FTDX101MP DISPLAY V01-51 symbols
+
+The FTDX101D and FTDX101MP share the same firmware; these addresses apply to both.
 
 Base: image loads at `0x20100000`. Runtime address = `0x20100000 + file
 offset` for code/rodata; RAM addresses are runtime only.

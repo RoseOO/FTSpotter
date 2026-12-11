@@ -337,7 +337,7 @@ Up to four spot details are requested per report; the ESP32 replies with
 |---|---|---|
 | FT-710 | FUNC knob + push button | plugin injects stock FREQ/digits/ENTER keys locally |
 | FTdx10 | SHIFT encoder only (no push) | ESP32 drives stock keypad with HID mouse, replies 0x10/12 |
-| FTDX101D | SHIFT encoder only (no push) | ESP32 keypad path |
+| FTDX101D / FTDX101MP | SHIFT encoder only (no push) | ESP32 keypad path |
 
 ## Debugging
 

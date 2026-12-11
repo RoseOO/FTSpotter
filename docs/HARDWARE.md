@@ -34,6 +34,8 @@ Schematic evidence:
 | FTdx10 | `R7S721001VCBG` | FTDX-10 service manual (2021), schematic page 98 |
 | FTDX101D | `R7S721001VCBG` | FTDX-101D/MP service manual (2020), schematic page 166 |
 
+The FTDX101D and FTDX101MP share the same DISPLAY firmware and addresses.
+
 All three radios use the same DISPLAY SoC (`R7S721001VCBG`) and the same
 Cortex-A9 + VDC5 environment.
 

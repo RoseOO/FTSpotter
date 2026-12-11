@@ -138,7 +138,9 @@ uses the same RAM during menu redraws (see `FTDX10_LOADER_NOTES.md`). The
 allocated-block choice is therefore correct for this radio. **[fact for the
 notes, hardware-tested]**
 
-## 5. FTDX101D V01-51
+## 5. FTDX101D / FTDX101MP V01-51
+
+The FTDX101D and FTDX101MP share the same firmware and these addresses.
 
 | Item | Value | Evidence |
 |---|---|---|

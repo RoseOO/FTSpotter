@@ -67,7 +67,7 @@ option values are in [`SETTINGS.md`](SETTINGS.md).
 |---|---|---|
 | FT-710 | FUNC knob + push button | plugin injects stock FREQ/digits/ENTER keys locally |
 | FTdx10 | SHIFT encoder only (no push) | ESP32 drives the stock keypad with HID mouse |
-| FTDX101D | SHIFT encoder only (no push) | ESP32 keypad path (simulator-validated) |
+| FTDX101D / FTDX101MP | SHIFT encoder only (no push) | ESP32 keypad path (simulator-validated) |
 
 ## ESP32 bridge
 
@@ -90,7 +90,7 @@ option values are in [`SETTINGS.md`](SETTINGS.md).
 |---|---|---|---|---|
 | FT-710 | V01-08 | yes | yes (PLUGIN1) | local key injection |
 | FTdx10 | V01-06 | yes | yes (PLUGIN1) | ESP HID keypad |
-| FTDX101D | V01-51 | simulator-validated | no | ESP HID keypad |
+| FTDX101D / FTDX101MP | V01-51 | simulator-validated | no | ESP HID keypad |
 
 Only the listed stock firmware versions are supported. The overlay is loaded
 from the SD card; removing the card or deleting the plugin files returns the
