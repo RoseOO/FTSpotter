@@ -74,11 +74,16 @@
   };
 
   function selected() {
-    return window.FTS_PATCHES[$("radio").value];
+    return window.FTS_PATCHES[$("radio").value] || null;
   }
 
   window.addEventListener("DOMContentLoaded", () => {
     const sel = $("radio");
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Select radio...";
+    sel.appendChild(placeholder);
+    sel.value = "";
     for (const id of Object.keys(window.FTS_PATCHES)) {
       const p = window.FTS_PATCHES[id];
       const o = document.createElement("option");
@@ -103,6 +108,7 @@
       const p = selected();
       const file = $("file").files[0];
       $("download").hidden = true;
+      if (!p) return status("Select a radio first.", true);
       if (!file) return status("Choose a stock DISPLAY .SFL first.", true);
 
       try {
